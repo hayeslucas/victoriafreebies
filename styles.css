@@ -342,7 +342,7 @@ header{position:relative}
 .mapbar .legend{grid-column:1/-1}
 .legend{font:14px/1.35 system-ui,sans-serif;color:var(--mute);display:flex;flex-wrap:wrap;gap:2px 18px}.legend p{margin:2px 0;display:flex;align-items:center;gap:8px}
 .k-pin{width:13px;height:13px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#0b5d57;display:inline-block;flex:0 0 auto}
-.k-area{width:15px;height:15px;border-radius:50%;background:rgba(224,138,0,.25);border:2px solid #c06f00;display:inline-block;flex:0 0 auto}
+.k-area{width:13px;height:13px;border-radius:50%;background:#fff;border:2px solid #c06f00;box-shadow:0 0 0 3px rgba(224,138,0,.22);display:inline-block;flex:0 0 auto}
 button.mapclose{flex:0 0 auto;padding:8px 14px;font-size:15px}
 .mapcard.big{position:fixed;inset:0;z-index:2000;margin:0;border:0;border-radius:0;cursor:auto;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 .mapcard.big .map{flex:1;height:auto}
@@ -352,7 +352,8 @@ html.mapopen,html.mapopen body{overflow:hidden}
 .mpin{background:none;border:0}
 .mpin span{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#0b5d57;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);color:#fff;font:700 14px system-ui,sans-serif}
 .mpin b{transform:rotate(45deg);line-height:1}
-.leaflet-interactive.marea{fill:#e08a00;fill-opacity:.2;stroke:#c06f00}
+.marea{background:none;border:0}
+.marea span{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#fff;border:2.5px solid #c06f00;box-shadow:0 0 0 6px rgba(224,138,0,.22),0 1px 4px rgba(0,0,0,.25);color:#8a4f00;font:700 13px system-ui,sans-serif}
 .mp{font:15px/1.4 system-ui,sans-serif;color:#1d2b2a}
 .mp p{margin:0 0 6px}
 .mp-sep{border:0;border-top:1px solid #c9d3d0;margin:10px 0}

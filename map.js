@@ -2,7 +2,7 @@
    current results are; tapping it opens the full-screen map.
    It follows the search, category and filters (index.html calls VFMap.show with the matching listings).
    - Drop-off places: a pin with the number of matching needs. Tap for address, hours and directions.
-   - Call-first and email-first places: a shaded circle about 1 km wide, never the address. The API only
+   - Call-first and email-first places: a small round marker in the rough area (no pin point), never the address. The API only
      sends a rounded position for these (see api/listings.js), so the exact spot never reaches the browser.
    - Places with no address at all (e.g. youth housing) aren't on the map.
    Leaflet and the map tiles load only once the map scrolls into view. */
@@ -107,10 +107,14 @@
       m.bindPopup(popup(p), { maxWidth: 280, autoPanPaddingTopLeft: [10, 60] });
       pins.addLayer(m);
     });
+    /* A small round marker, not a pin: a pin says "exactly here", a round dot with a soft halo says "around here".
+       (The position is already rounded by the API, so nothing more precise reaches the browser.) */
     Object.keys(areas).forEach(function (k) {
-      var group = areas[k], c = L.circle(k.split(",").map(Number), { radius: 800, className: "marea", weight: 1.5 });
-      c.bindPopup(group.map(popup).join('<hr class="mp-sep">'), { maxWidth: 280, maxHeight: 340, autoPanPaddingTopLeft: [10, 60] });
-      layer.addLayer(c);
+      var group = areas[k], n = group.reduce(function (t, p) { return t + p.items.length; }, 0);
+      var m = L.marker(k.split(",").map(Number), { icon: L.divIcon({ className: "marea", html: "<span><b>" + n + "</b></span>", iconSize: [30, 30], iconAnchor: [15, 15], popupAnchor: [0, -14] }),
+        title: group.map(function (p) { return VF.short(p.o); }).join(", ") + " (call or email first)", keyboard: true, riseOnHover: true, needs: n });
+      m.bindPopup(group.map(popup).join('<hr class="mp-sep">'), { maxWidth: 280, maxHeight: 340, autoPanPaddingTopLeft: [10, 60] });
+      pins.addLayer(m);
     });
     /* Zoom to fit the results, but only when the results change, so a donor's own panning isn't undone. */
     var key = r.list.map(function (p) { return p.id; }).sort().join(",");

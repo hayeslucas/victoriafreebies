@@ -90,8 +90,8 @@ every charity gets a turn near the top; after a search, the matching charities, 
 search, category and filters. Positions come from Organizations → **Latitude** /
 **Longitude**. If those are blank, the site looks the Address up on OpenStreetMap by itself, so new places appear
 without any extra step; fill them in by hand only if a pin lands in the wrong spot. Pins close together group into
-one bubble showing their total needs. Places with a drop-off listing get a pin with their address. Call-first and email-first places get a shaded
-circle about 1 km wide: the API sends only a rounded position and **no address** for them, so the exact spot never
+one bubble showing their total needs. Places with a drop-off listing get a pin with their address. Call-first and email-first places get a small round
+orange marker with a soft halo (no pin point, so it reads as "around here"), the same size at every zoom: the API sends only a rounded position and **no address** for them, so the exact spot never
 reaches the browser. Places with no Latitude/Longitude aren't on the map. Map tiles: OpenStreetMap; library: Leaflet.
 
 **Keeping wording in sync (important):** a request travels Form → Submission Intake → (approved) →
