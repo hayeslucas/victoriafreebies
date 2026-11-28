@@ -163,4 +163,4 @@ Give a Donation Listing a **Featured until** date in Airtable and it shows in a 
 home page through that date (Victoria time), then disappears on its own. At most two show at once; the card hides
 while someone is searching. It shows the title (minus a trailing "(until ...)"), the charity, case for support, the
 first sentence of the items, where/how to give, a "See details" link to the item on the charity's page, and Share.
-In December the card gets a snowflake.
+In November and December the card gets a snowflake.
