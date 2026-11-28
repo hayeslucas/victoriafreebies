@@ -383,3 +383,19 @@ html.mapopen,html.mapopen body{overflow:hidden}
 .af-post{height:2120px}.af-up{height:1220px}
 .formhelp{margin-top:12px;font-size:.95rem}
 @media (max-width:600px){.af-post{height:2820px}.af-up{height:1440px}}
+/* Featured spotlight (home page): listings with a "Featured until" date in Airtable */
+.feat{display:grid;gap:16px;margin:4px 0 6px}
+@media (min-width:760px){.feat:has(.feat-card+.feat-card){grid-template-columns:1fr 1fr}}
+.feat-card{position:relative;overflow:hidden;font:17px/1.45 system-ui,sans-serif;background:linear-gradient(135deg,#e6f1ef,#d5ebe6);border:2px solid #b9ddd5;border-radius:18px;padding:22px 24px}
+.feat-flake{position:absolute;right:-10px;top:-10px;width:120px;height:120px;stroke:#fff;opacity:.9}
+.feat-tag{margin:0 0 10px;font:600 14px system-ui,sans-serif;color:#0b5d57;display:flex;align-items:center;gap:10px}
+.feat-tag span{background:#0b5d57;color:#fff;border-radius:999px;padding:3px 12px;letter-spacing:.3px}
+.feat-title{margin:0;font-size:clamp(24px,4vw,32px);line-height:1.15;color:#1c2b29;max-width:85%}
+.feat-org{margin:6px 0 0;font-weight:700;color:#0b5d57}
+.feat-case{margin:10px 0 0}
+.feat-items{margin:8px 0 0;color:var(--mute)}
+.feat-where{margin:10px 0 0;font-size:15px;color:#3d4f4b}
+.feat-act{margin:16px 0 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.feat-act .bigbtn{margin:0}
+@media (prefers-color-scheme:dark){.feat-card{background:linear-gradient(135deg,#183532,#1d3f3b);border-color:#2b5a54}.feat-title{color:#eef6f4}.feat-where{color:#c9dbd7}.feat-tag{color:#9fe0d4}.feat-org{color:#9fe0d4}.feat-flake{opacity:.15}}
+@media (max-width:600px){.feat-card{padding:18px}.feat-flake{width:80px;height:80px;right:-14px;top:-14px}.feat-case{display:none}.feat-title{max-width:none;padding-right:40px}}

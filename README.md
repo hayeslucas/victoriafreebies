@@ -156,3 +156,11 @@ Every page's `og:image` points to `icons/og.png` (the year-round image). From No
 it points to `icons/og-holiday.png` ("Give what's needed this season", with snowflakes). To switch back, replace
 `og-holiday.png` with `og.png` in all six HTML pages and restore the `og:image:alt` text
 ("Victoria Freebies: Have something to donate? Find out exactly who needs it.").
+
+## Featured spotlight
+
+Give a Donation Listing a **Featured until** date in Airtable and it shows in a "Featured" card at the top of the
+home page through that date (Victoria time), then disappears on its own. At most two show at once; the card hides
+while someone is searching. It shows the title (minus a trailing "(until ...)"), the charity, case for support, the
+first sentence of the items, where/how to give, a "See details" link to the item on the charity's page, and Share.
+In December the card gets a snowflake.

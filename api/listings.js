@@ -20,6 +20,7 @@ const LISTINGS = {
   items: "fldJhbzWV0Y4ftROz",
   case: "fld50E7eRJq2Vo82e",
   expires: "fldUf929jkl9X2adv",
+  featured: "fldVfgkd8tr97CAjT", // "Featured until": shows the listing in the home page spotlight through this date
   kw: "fldRQYxOcSWC7hPTp", // "Search words": hidden extra words search matches (lawn mower, weed eater...); not shown on the site
 };
 const ORGS = {
@@ -118,6 +119,7 @@ export async function buildData() {
       case: str(f[LISTINGS.case]),
       kw: str(f[LISTINGS.kw]),
       expires: str(f[LISTINGS.expires]),
+      featured: str(f[LISTINGS.featured]),
     });
   }
 
