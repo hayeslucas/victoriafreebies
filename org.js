@@ -87,7 +87,7 @@
 
     document.title = nick + " · Victoria Freebies";
     $("oname").textContent = name;
-    $("osub").textContent = n + " need" + (n > 1 ? "s" : "") + " right now" + (multi ? ", across " + locs.length + " locations." : ".") + " Bringing one? See what else you could bring along.";
+    $("osub").textContent = n + " need" + (n > 1 ? "s" : "") + " right now" + (multi ? ", across " + locs.length + " locations." : ".");
     $("oactions").innerHTML =
       (t.donate ? '<a class="bigbtn" href="' + esc(t.donate) + '" target="_blank" rel="noopener">Donate money <span aria-hidden="true">↗</span></a>' : "") +
       (t.website ? '<a class="bigbtn alt" href="' + esc(t.website) + '" target="_blank" rel="noopener">Website <span aria-hidden="true">↗</span></a>' : "") +
