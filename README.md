@@ -168,3 +168,7 @@ without a picture it shows the title and charity as text. It hides while the map
 **Links in listings.** A web address in a listing's Items or a charity's Drop-off Instructions becomes a clickable link,
 shown short (for example "extremeoutreach.com/…"), opening in a new tab. Use it to point donors to a charity's own
 instructions page.
+
+**Result order.** Among real matches (score 2 or more, which includes catch-alls such as a thrift store's
+"Clothing" for "coat"), places you can drop off without calling first come first; then listings whose title names the item (or a synonym), then the best match, then A to Z.
+Weak matches come last. With no search, the mixed list also prefers drop-off-ready listings.

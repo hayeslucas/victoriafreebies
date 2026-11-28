@@ -124,7 +124,7 @@ var NAMESTOP=["victoria","society","the","and","of","for","house","centre","prog
 function unwanted(items){return String(items||"").split(/(?<=[.;])\s+/).filter(function(p){return /^(no|not)\b/i.test(p)}).join(" ")}
 /* A listing (or its charity's drop-off instructions) that says "No beds or mattresses" is left out of a search for
    beds entirely, even if it would otherwise match through Search words or as a catch-all (e.g. a thrift store's "Furniture"). */
-var EXCL={};
+var EXCL={},TITLE={};
 /* "No mattresses" also rules a place out for someone searching beds (most people giving a bed bring the mattress). */
 var EXREL={bed:["mattress","mattresses"],beds:["mattress","mattresses"],mattress:["bed","beds"],mattresses:["bed","beds"]};
 function excludes(x,qw){
@@ -155,6 +155,7 @@ function score(x,q){
   /* "baby clothes": when not every word matches, the last word is usually the thing itself, so it counts for more. */
   if(qw.length>1&&hit<qw.length&&lastHit)s+=3;
   FULL[x.id]=hit===qw.length;LAST[x.id]=lastHit;
+  TITLE[x.id]=qw.every(function(w){return tt.indexOf(w)>-1||syn(w).some(function(v){return tt.indexOf(v)>-1})}); // the title itself names it (or a synonym)
   var isPet=x.category==="Pet Supplies"||t.some(function(v){return PETW.indexOf(v)>-1}),wantsPet=qw.some(function(w){return PETW.indexOf(w)>-1});
   if(wantsPet&&!isPet)return 0;
   if(wantsPet&&isPet&&s)s+=10;
@@ -166,7 +167,7 @@ function scoreOf(x,q){
   if(SCORES.q!==q){
     var by={},cats={};
     if(!words(q).some(function(w){return PETW.indexOf(w)>-1}))words(comp(q)).forEach(function(w){if(CATW[w])cats[CATW[w]]=1}); // "dog food" is pet food, not people food
-    FULL={};LAST={};EXCL={};LIST.forEach(function(l){by[l.id]=score(l,q)});
+    FULL={};LAST={};EXCL={};TITLE={};LIST.forEach(function(l){by[l.id]=score(l,q)});
     /* Two or more words ("pressure washer", "dog food"): if some listings match every word, drop the ones that only
        match some of them (a clothes "washer", a "dog" bed). Catch-all listings below are added back separately. */
     if(LIST.some(function(l){return by[l.id]>1&&FULL[l.id]})&&words(comp(q)).filter(function(w){return STOP.indexOf(w)<0}).length>1)
@@ -227,7 +228,7 @@ function mixByCharity(rows){
       if(round[k])return;
       groups[k].forEach(function(r,i){
         var c=r.x.category,rep=recent.filter(function(v){return v===c}).length;
-        var sc=commonness(r.x)-3*rep-(recent[recent.length-1]===c?6:0)+(r.x.added?Date.parse(r.x.added)/1e13:0);
+        var sc=commonness(r.x)-3*rep-(recent[recent.length-1]===c?6:0)+(howTo(r.x)==="drop"?4:0)+(r.x.added?Date.parse(r.x.added)/1e13:0); // drop-off-ready listings first
         if(sc>best){best=sc;pick={k:k,i:i}}
       });
     });
@@ -260,7 +261,12 @@ function render(){
   var q=st.q,cat=st.cat,dropOnly=$("droponly").checked,wishOnly=$("wishonly").checked;
   var rows=LIST.map(function(x){return {x:x,s:scoreOf(x,q)}}).filter(function(r){
     if(r.s<=0)return false;if(cat&&r.x.category!==cat)return false;if(dropOnly&&howTo(r.x)!=="drop")return false;if(wishOnly&&!r.x.wish)return false;return true});
-  rows.sort(function(a,b){return (b.s-a.s)||a.x.title.localeCompare(b.x.title)});
+  /* Order: anything that's a real match (including catch-alls like a thrift store's "Clothing" for "coat") comes
+     before weak ones, and among real matches, places you can drop off without calling first come first.
+     Within that, a listing whose title names the item ("Winter and rain jackets" for "coat") beats a general one
+     ("Clothing"). Then the best match, then A to Z. */
+  function tier(s){return s>=2?1:0}
+  rows.sort(function(a,b){return (tier(b.s)-tier(a.s))||((howTo(b.x)==="drop")-(howTo(a.x)==="drop"))||((TITLE[b.x.id]?1:0)-(TITLE[a.x.id]?1:0))||(b.s-a.s)||a.x.title.localeCompare(b.x.title)});
   if(!q)rows=mixByCharity(rows);
   logSearch(q,rows);
   var none=q&&!rows.length,h="";
