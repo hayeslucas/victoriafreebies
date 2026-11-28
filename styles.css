@@ -410,3 +410,7 @@ html.mapopen .ad{display:none}
   body:has(.ad:not([hidden])) footer{padding-bottom:100px}
 }
 @media (prefers-reduced-motion:reduce){.ad{animation:none}}
+/* "How it works ↓" link at the end of the home page intro */
+.howlink{white-space:nowrap;font:600 .85em system-ui,sans-serif;color:var(--brand)}
+html{scroll-behavior:smooth}#how{scroll-margin-top:80px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
