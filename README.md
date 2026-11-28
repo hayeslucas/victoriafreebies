@@ -162,7 +162,7 @@ it points to `icons/og-holiday.png` ("Give what's needed this season", with snow
 Give a Donation Listing a **Featured until** date in Airtable and it shows as a small "Featured" ad tucked in the
 bottom-right corner of the home page (a slim bar along the bottom on phones) through that date, Victoria time, then
 disappears on its own. One at a time (random if several). Visitors can close it for the rest of their visit. It links
-to the item on the charity's page. Its picture is `featured/<listing record id>.jpg` (a square image, about 640px);
+to the item on the charity's page. Its picture is `featured/<listing record id>.jpg` (a square image, about 640px, with only big text: it shows at about 240px);
 without a picture it shows the title and charity as text. It hides while the map is full screen.
 
 **Links in listings.** A web address in a listing's Items or a charity's Drop-off Instructions becomes a clickable link,
