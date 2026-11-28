@@ -260,9 +260,10 @@ function render(){
   var q=st.q,cat=st.cat,dropOnly=$("droponly").checked,wishOnly=$("wishonly").checked;
   var rows=LIST.map(function(x){return {x:x,s:scoreOf(x,q)}}).filter(function(r){
     if(r.s<=0)return false;if(cat&&r.x.category!==cat)return false;if(dropOnly&&howTo(r.x)!=="drop")return false;if(wishOnly&&!r.x.wish)return false;return true});
-  /* Order: how well it matches comes first in broad tiers (names the item > a likely match > a catch-all such as
-     a thrift store's "Household"), then places you can drop off without calling first, then the exact score. */
-  function tier(s){return s>=5?2:s>=3?1:0}
+  /* Order: anything that's a real match (including catch-alls like a thrift store's "Clothing" for "coat") comes
+     before weak ones, and among real matches, places you can drop off without calling first come first.
+     Then the best match, then A to Z. */
+  function tier(s){return s>=2?1:0}
   rows.sort(function(a,b){return (tier(b.s)-tier(a.s))||((howTo(b.x)==="drop")-(howTo(a.x)==="drop"))||(b.s-a.s)||a.x.title.localeCompare(b.x.title)});
   if(!q)rows=mixByCharity(rows);
   logSearch(q,rows);
