@@ -170,5 +170,5 @@ shown short (for example "extremeoutreach.com/…"), opening in a new tab. Use i
 instructions page.
 
 **Result order.** Among real matches (score 2 or more, which includes catch-alls such as a thrift store's
-"Clothing" for "coat"), places you can drop off without calling first come first; then the best match, then A to Z.
+"Clothing" for "coat"), places you can drop off without calling first come first; then listings whose title names the item (or a synonym), then the best match, then A to Z.
 Weak matches come last. With no search, the mixed list also prefers drop-off-ready listings.
