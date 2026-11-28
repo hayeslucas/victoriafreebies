@@ -50,7 +50,7 @@
   }
   /* "Drop-off Instructions" on the organization: standing rules shown under every one of its listings. */
   function spot(x) {
-    if (x.sites && x.sites.length > 1) return multiSpot(x); var o = x.o, b = spotBox(x); return o.notes && b.indexOf("spot none") < 0 ? b.replace(/<\/div>$/, '<p class="notes">' + esc(o.notes) + "</p></div>") : b; }
+    if (x.sites && x.sites.length > 1) return multiSpot(x); var o = x.o, b = spotBox(x); return o.notes && b.indexOf("spot none") < 0 ? b.replace(/<\/div>$/, '<p class="notes">' + linkText(o.notes) + "</p></div>") : b; }
 
   /* Organization pages are per parent organization: Swift House, Mount Edwards and the rest share
      one Victoria Cool Aid Society page. A charity with no parent gets its own page. */
@@ -102,9 +102,17 @@
   var SHARE_ICON = '<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V3M6 7l4-4 4 4M4 11v5h12v-5"/></svg>';
 
   /* Short everyday name ("Cool Aid") where space is tight; the full name stays on the organization page heading. */
+  /* Escaped text with any web address turned into a link, shown short (extremeoutreach.com/...). Used for a listing's
+     items and a charity's drop-off instructions, so a charity can point donors to its own instructions page. */
+  function linkText(t) {
+    return esc(t).replace(/https?:\/\/[^\s<]+[^\s<.,;:!?)]/g, function (u) {
+      var shown = u.replace(/^https?:\/\/(www\.)?/, "").replace(/&amp;/g, "&"), host = shown.split("/")[0];
+      return '<a href="' + u + '" target="_blank" rel="noopener">' + esc(host + (shown.length > host.length + 1 ? "/…" : "")) + "</a>";
+    });
+  }
   function short(o) { return (o && (o.short || o.name)) || ""; }
   /* "Mount Edwards · Cool Aid" for a site, just "Our Place" for a charity on its own. */
   function where(o) { return short(o) + (o && o.parent ? " · " + (o.parentShort || o.parent) : ""); }
 
-  window.VF = { short: short, where: where, emailLink: emailLink, esc: esc, mapsUrl: mapsUrl, linkPhones: linkPhones, addressLink: addressLink, howTo: howTo, spot: spot, topId: topId, slug: slug, orgUrl: orgUrl, share: share, SHARE_ICON: SHARE_ICON };
+  window.VF = { linkText: linkText, short: short, where: where, emailLink: emailLink, esc: esc, mapsUrl: mapsUrl, linkPhones: linkPhones, addressLink: addressLink, howTo: howTo, spot: spot, topId: topId, slug: slug, orgUrl: orgUrl, share: share, SHARE_ICON: SHARE_ICON };
 })();

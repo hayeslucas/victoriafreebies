@@ -15,7 +15,7 @@
     var orgs = d.orgs || {};
     return d.listings.filter(function (x) { return !x.expires || x.expires >= today(); }).map(function (x) { x.o = orgs[x.org] || {}; return x; });
   }
-  function details(x) { return x.items && x.items.toLowerCase() !== x.title.toLowerCase() ? '<p class="items">' + esc(x.items) + "</p>" : ""; }
+  function details(x) { return x.items && x.items.toLowerCase() !== x.title.toLowerCase() ? '<p class="items">' + VF.linkText(x.items) + "</p>" : ""; }
 
   /* Every charity, for /org on its own: a search box (charity names and what they need) and cause buttons
      (a drop-down from Airtable: Organizations → Cause; a site with no causes of its own uses its parent's). */
@@ -104,7 +104,7 @@
         (mode === "email" ? '<p><b class="callfirst">Email first</b> ' + VF.emailLink(o.email) + "</p>"
         : mode === "call" ? '<p><b class="callfirst">Call first</b> ' + VF.linkPhones(o.phone) + "</p>"
               : (addr ? "<p><b>Drop off</b> " + addr + "</p>" : "") + (o.phone ? "<p><b>Phone</b> " + VF.linkPhones(o.phone) + "</p>" : "")) +
-        (o.notes ? '<p class="notes">' + esc(o.notes) + "</p>" : "") + "</div>";
+        (o.notes ? '<p class="notes">' + VF.linkText(o.notes) + "</p>" : "") + "</div>";
     }
     /* The "who it helps" line goes above the table only when every item there shares it. */
     function common(list) { var c = list[0] && list[0].case; return list.length > 1 && c && list.every(function (x) { return x.case === c; }) ? c : ""; }
