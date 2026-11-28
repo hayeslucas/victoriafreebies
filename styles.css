@@ -383,19 +383,30 @@ html.mapopen,html.mapopen body{overflow:hidden}
 .af-post{height:2120px}.af-up{height:1220px}
 .formhelp{margin-top:12px;font-size:.95rem}
 @media (max-width:600px){.af-post{height:2820px}.af-up{height:1440px}}
-/* Featured spotlight (home page): listings with a "Featured until" date in Airtable */
-.feat{display:grid;gap:16px;margin:4px 0 6px}
-@media (min-width:760px){.feat:has(.feat-card+.feat-card){grid-template-columns:1fr 1fr}}
-.feat-card{position:relative;overflow:hidden;font:17px/1.45 system-ui,sans-serif;background:linear-gradient(135deg,#e6f1ef,#d5ebe6);border:2px solid #b9ddd5;border-radius:18px;padding:22px 24px}
-.feat-flake{position:absolute;right:-10px;top:-10px;width:120px;height:120px;stroke:#fff;opacity:.9}
-.feat-tag{margin:0 0 10px;font:600 14px system-ui,sans-serif;color:#0b5d57;display:flex;align-items:center;gap:10px}
-.feat-tag span{background:#0b5d57;color:#fff;border-radius:999px;padding:3px 12px;letter-spacing:.3px}
-.feat-title{margin:0;font-size:clamp(24px,4vw,32px);line-height:1.15;color:#1c2b29;max-width:85%}
-.feat-org{margin:6px 0 0;font-weight:700;color:#0b5d57}
-.feat-case{margin:10px 0 0}
-.feat-items{margin:8px 0 0;color:var(--mute)}
-.feat-where{margin:10px 0 0;font-size:15px;color:#3d4f4b}
-.feat-act{margin:16px 0 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.feat-act .bigbtn{margin:0}
-@media (prefers-color-scheme:dark){.feat-card{background:linear-gradient(135deg,#183532,#1d3f3b);border-color:#2b5a54}.feat-title{color:#eef6f4}.feat-where{color:#c9dbd7}.feat-tag{color:#9fe0d4}.feat-org{color:#9fe0d4}.feat-flake{opacity:.15}}
-@media (max-width:600px){.feat-card{padding:18px}.feat-flake{width:80px;height:80px;right:-14px;top:-14px}.feat-case{display:none}.feat-title{max-width:none;padding-right:40px}}
+/* Featured ad (home page): a listing with a "Featured until" date, tucked in the bottom corner like an ad */
+.ad{position:fixed;z-index:40;right:20px;bottom:20px;width:240px;background:var(--card);border:2px solid var(--line);border-radius:16px;box-shadow:0 14px 34px rgb(0 0 0/.18);overflow:hidden;font:15px/1.35 system-ui,sans-serif;animation:adin .5s ease-out .8s both}
+@keyframes adin{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.ad-top{display:flex;justify-content:space-between;align-items:center;padding:6px 6px 6px 12px}
+.ad-k{font:700 11px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.ad-x{background:none;border:0;color:var(--mute);font:400 24px/1 system-ui,sans-serif;width:32px;height:32px;border-radius:8px;cursor:pointer}
+.ad-x:hover{background:var(--soft);color:var(--ink)}
+.ad-link{display:block;color:var(--ink);text-decoration:none}
+.ad-img{display:block;width:100%;height:auto;aspect-ratio:1}
+.ad-txt{display:none}
+.ad.noimg .ad-txt{display:block;padding:4px 14px}.ad-txt b{display:block;font-size:17px}.ad-txt span{color:var(--mute);font-size:14px}
+.ad-go{display:block;margin:10px 12px 12px;padding:9px 12px;text-align:center;border-radius:10px;background:var(--brand);color:var(--brand-ink);font-weight:700}
+.ad-link:hover .ad-go{filter:brightness(1.08)}
+html.mapopen .ad{display:none}
+@media (min-width:768px) and (max-width:1279px){.ad{width:180px;right:14px;bottom:14px}.ad-go{margin:8px;padding:7px;font-size:14px}}
+/* Phones: a slim bar along the bottom with a thumbnail */
+@media (max-width:767px){
+  .ad{left:10px;right:10px;bottom:10px;width:auto;display:flex;align-items:center;border-radius:14px}
+  .ad[hidden]{display:none}
+  .ad-top{order:2;padding:0 4px 0 0;flex-direction:column;align-self:stretch;justify-content:center}.ad-k{display:none}
+  .ad-link{order:1;flex:1;display:flex;align-items:center;gap:10px;padding:8px 0 8px 8px;min-width:0}
+  .ad-img{width:62px;height:62px;border-radius:10px;flex:0 0 62px}
+  .ad-txt,.ad.noimg .ad-txt{display:block;padding:0;min-width:0}.ad-txt b{font-size:15px;line-height:1.25}.ad-txt span{font-size:13px}
+  .ad-go{display:none}
+  body:has(.ad:not([hidden])) footer{padding-bottom:100px}
+}
+@media (prefers-reduced-motion:reduce){.ad{animation:none}}

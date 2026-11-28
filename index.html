@@ -26,6 +26,7 @@
 </div>
 </div>
 </div>
+<aside class="ad" id="feat" hidden aria-label="Featured"></aside>
 <aside class="fc" id="fc" aria-label="For charities">
 <a class="fc-pill" id="fcpill" href="/charities" aria-describedby="fcmore"><span class="fc-dot" aria-hidden="true"></span>Are you a charity?<span class="fc-arr" aria-hidden="true">→</span></a>
 <div class="fc-more" id="fcmore"><div class="fc-in">
@@ -38,7 +39,6 @@
 </div></header>
 
 <main><div class="wrap">
-<section class="feat" id="feat" hidden aria-label="Featured"></section>
 <section aria-live="polite"><h2 id="rt">What charities need right now</h2><div class="wishintro" id="wishintro" hidden>
 <p class="lead"><span class="new">NEW</span> Specific items local charities need right now, for a person or program they’re helping.</p>
 <ul class="wishpoints">
@@ -257,7 +257,6 @@ function logSearch(q,rows){
 var WISH_ARRIVAL=false;
 var REDUCED=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,lastKey="",lastShown=0;
 function render(){
-  var sp=$("feat");if(sp)sp.hidden=!FEAT.length||!!st.q;
   if(!READY){$("out").innerHTML='<div class="empty"><p>Loading what local charities need…</p></div>';$("morewrap").hidden=true;return}
   var q=st.q,cat=st.cat,dropOnly=$("droponly").checked,wishOnly=$("wishonly").checked;
   var rows=LIST.map(function(x){return {x:x,s:scoreOf(x,q)}}).filter(function(r){
@@ -367,34 +366,26 @@ function keepQ(){try{history.replaceState(null,"",($("wishonly").checked?"/wish-
 /* A search typed in the full-screen map: same as the main search box, without scrolling the page underneath. */
 window.VFSearch=function(v){$("q").value=v;st.q=v.trim();st.shown=12;keepQ();render()};
 function submit(){st.q=$("q").value.trim();st.shown=12;keepQ();render();if(st.q){var r=$("rt");if(r.scrollIntoView)r.scrollIntoView({behavior:"smooth",block:"start"})}}
-/* Featured spotlight: listings with a "Featured until" date in Airtable show at the top of the home page through
-   that date (Victoria time), then disappear on their own. Hidden while someone is searching. */
+/* Featured ad: a listing with a "Featured until" date in Airtable shows as a small ad tucked in the corner
+   (a bar at the bottom on phones) through that date, Victoria time, then disappears on its own.
+   Its picture is /featured/<listing id>.jpg if there is one; without it the ad is text only.
+   One at a time (picked at random if several); the close button hides it for the rest of the visit. */
 var FEAT=[];
 function spotlight(){
-  var now=new Date(),local=new Date(now.getTime()-now.getTimezoneOffset()*6e4).toISOString().slice(0,10),orgs=D.orgs||{};
-  var mon=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  FEAT=LIST.filter(function(x){return x.featured&&x.featured>=local}).slice(0,2);
-  $("feat").innerHTML=FEAT.map(function(x){
-    var o=x.o,url=VF.orgUrl(x.org,orgs)+"#item-"+base(x.id),how=howTo(x),d=x.featured.split("-");
-    var title=x.title.replace(/\s*\(until [^)]*\)\s*$/i,"");
-    var first=String(x.items||"").split(/(?<=[.!?])\s+/).slice(0,1).join(" ");
-    var place=how==="drop"?esc(o.address||"")+(o.hours?" · "+esc(o.hours):""):(how==="email"?"Email first: "+esc(o.email||""):"Call first: "+esc(o.phone||""));
-    return '<article class="feat-card">'+(now.getMonth()>=10?'<svg class="feat-flake" viewBox="-60 -60 120 120" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-width="6"><path id="sa" d="M0 0V-46M0-30l-9-9M0-30l9-9M0-16l-7-7M0-16l7-7"/><use href="#sa" transform="rotate(60)"/><use href="#sa" transform="rotate(120)"/><use href="#sa" transform="rotate(180)"/><use href="#sa" transform="rotate(240)"/><use href="#sa" transform="rotate(300)"/></g></svg>':'')
-      +'<p class="feat-tag"><span>Featured</span> Until '+mon[+d[1]-1]+" "+(+d[2])+'</p>'
-      +'<h2 class="feat-title">'+esc(title)+'</h2>'
-      +'<p class="feat-org">'+esc(VF.short(o))+'</p>'
-      +(x.case?'<p class="feat-case">'+esc(x.case)+'</p>':'')
-      +(first?'<p class="feat-items">'+esc(first)+'</p>':'')
-      +'<p class="feat-where">'+place+'</p>'
-      +'<p class="feat-act"><a class="bigbtn" href="'+esc(url)+'">See details <span aria-hidden="true">→</span></a>'
-      +'<button type="button" class="sharebtn" data-spotshare="'+esc(x.id)+'">'+VF.SHARE_ICON+'Share</button></p></article>';
-  }).join("");
+  var now=new Date(),local=new Date(now.getTime()-now.getTimezoneOffset()*6e4).toISOString().slice(0,10),orgs=D.orgs||{},el=$("feat");
+  var mon=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],closed="";
+  try{closed=sessionStorage.getItem("vf-ad-closed")||""}catch(e){}
+  FEAT=LIST.filter(function(x){return x.featured&&x.featured>=local&&closed.indexOf(x.id)<0});
+  if(!FEAT.length){el.hidden=true;return}
+  var x=FEAT[Math.floor(Math.random()*FEAT.length)],o=x.o,url=VF.orgUrl(x.org,orgs)+"#item-"+base(x.id),d=x.featured.split("-");
+  var title=x.title.replace(/\s*\(until [^)]*\)\s*$/i,"");
+  el.innerHTML='<div class="ad-top"><span class="ad-k">Featured</span><button type="button" class="ad-x" aria-label="Close featured ad">×</button></div>'
+    +'<a class="ad-link" href="'+esc(url)+'"><img class="ad-img" src="/featured/'+esc(base(x.id))+'.jpg" alt="'+esc(title+", "+VF.short(o))+'" onerror="this.parentNode.parentNode.classList.add(\'noimg\');this.remove()">'
+    +'<span class="ad-txt"><b>'+esc(title)+'</b><span>'+esc(VF.short(o))+' · until '+mon[+d[1]-1]+' '+(+d[2])+'</span></span>'
+    +'<span class="ad-go">See details <span aria-hidden="true">→</span></span></a>';
+  el.querySelector(".ad-x").onclick=function(){el.hidden=true;try{sessionStorage.setItem("vf-ad-closed",closed+" "+x.id)}catch(e){}};
+  el.hidden=false;
 }
-$("feat").addEventListener("click",function(e){
-  var b=e.target.closest&&e.target.closest("button[data-spotshare]");if(!b)return;
-  var x=FEAT.filter(function(l){return l.id===b.getAttribute("data-spotshare")})[0];if(!x)return;
-  VF.share(b,x.title+" for "+VF.short(x.o),(VF.short(x.o)||"A local charity")+" is asking for "+x.title.toLowerCase()+". Can you help?",VF.orgUrl(x.org,D.orgs||{})+"#item-"+base(x.id));
-});
 function load(d){
   if(!d||!Array.isArray(d.listings))return false;
   var today=new Date().toISOString().slice(0,10),orgs=d.orgs||{};

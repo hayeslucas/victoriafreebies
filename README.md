@@ -157,10 +157,10 @@ it points to `icons/og-holiday.png` ("Give what's needed this season", with snow
 `og-holiday.png` with `og.png` in all six HTML pages and restore the `og:image:alt` text
 ("Victoria Freebies: Have something to donate? Find out exactly who needs it.").
 
-## Featured spotlight
+## Featured ad
 
-Give a Donation Listing a **Featured until** date in Airtable and it shows in a "Featured" card at the top of the
-home page through that date (Victoria time), then disappears on its own. At most two show at once; the card hides
-while someone is searching. It shows the title (minus a trailing "(until ...)"), the charity, case for support, the
-first sentence of the items, where/how to give, a "See details" link to the item on the charity's page, and Share.
-In November and December the card gets a snowflake.
+Give a Donation Listing a **Featured until** date in Airtable and it shows as a small "Featured" ad tucked in the
+bottom-right corner of the home page (a slim bar along the bottom on phones) through that date, Victoria time, then
+disappears on its own. One at a time (random if several). Visitors can close it for the rest of their visit. It links
+to the item on the charity's page. Its picture is `featured/<listing record id>.jpg` (a square image, about 640px);
+without a picture it shows the title and charity as text. It hides while the map is full screen.
