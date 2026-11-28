@@ -227,7 +227,7 @@ function mixByCharity(rows){
       if(round[k])return;
       groups[k].forEach(function(r,i){
         var c=r.x.category,rep=recent.filter(function(v){return v===c}).length;
-        var sc=commonness(r.x)-3*rep-(recent[recent.length-1]===c?6:0)+(r.x.added?Date.parse(r.x.added)/1e13:0);
+        var sc=commonness(r.x)-3*rep-(recent[recent.length-1]===c?6:0)+(howTo(r.x)==="drop"?4:0)+(r.x.added?Date.parse(r.x.added)/1e13:0); // drop-off-ready listings first
         if(sc>best){best=sc;pick={k:k,i:i}}
       });
     });
@@ -260,7 +260,10 @@ function render(){
   var q=st.q,cat=st.cat,dropOnly=$("droponly").checked,wishOnly=$("wishonly").checked;
   var rows=LIST.map(function(x){return {x:x,s:scoreOf(x,q)}}).filter(function(r){
     if(r.s<=0)return false;if(cat&&r.x.category!==cat)return false;if(dropOnly&&howTo(r.x)!=="drop")return false;if(wishOnly&&!r.x.wish)return false;return true});
-  rows.sort(function(a,b){return (b.s-a.s)||a.x.title.localeCompare(b.x.title)});
+  /* Order: how well it matches comes first in broad tiers (names the item > a likely match > a catch-all such as
+     a thrift store's "Household"), then places you can drop off without calling first, then the exact score. */
+  function tier(s){return s>=5?2:s>=3?1:0}
+  rows.sort(function(a,b){return (tier(b.s)-tier(a.s))||((howTo(b.x)==="drop")-(howTo(a.x)==="drop"))||(b.s-a.s)||a.x.title.localeCompare(b.x.title)});
   if(!q)rows=mixByCharity(rows);
   logSearch(q,rows);
   var none=q&&!rows.length,h="";
