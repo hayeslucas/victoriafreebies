@@ -164,3 +164,7 @@ bottom-right corner of the home page (a slim bar along the bottom on phones) thr
 disappears on its own. One at a time (random if several). Visitors can close it for the rest of their visit. It links
 to the item on the charity's page. Its picture is `featured/<listing record id>.jpg` (a square image, about 640px);
 without a picture it shows the title and charity as text. It hides while the map is full screen.
+
+**Links in listings.** A web address in a listing's Items or a charity's Drop-off Instructions becomes a clickable link,
+shown short (for example "extremeoutreach.com/…"), opening in a new tab. Use it to point donors to a charity's own
+instructions page.
