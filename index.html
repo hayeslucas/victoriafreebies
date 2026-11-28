@@ -26,6 +26,7 @@
 </div>
 </div>
 </div>
+<aside class="ad" id="feat" hidden aria-label="Featured"></aside>
 <aside class="fc" id="fc" aria-label="For charities">
 <a class="fc-pill" id="fcpill" href="/charities" aria-describedby="fcmore"><span class="fc-dot" aria-hidden="true"></span>Are you a charity?<span class="fc-arr" aria-hidden="true">→</span></a>
 <div class="fc-more" id="fcmore"><div class="fc-in">
@@ -365,6 +366,26 @@ function keepQ(){try{history.replaceState(null,"",($("wishonly").checked?"/wish-
 /* A search typed in the full-screen map: same as the main search box, without scrolling the page underneath. */
 window.VFSearch=function(v){$("q").value=v;st.q=v.trim();st.shown=12;keepQ();render()};
 function submit(){st.q=$("q").value.trim();st.shown=12;keepQ();render();if(st.q){var r=$("rt");if(r.scrollIntoView)r.scrollIntoView({behavior:"smooth",block:"start"})}}
+/* Featured ad: a listing with a "Featured until" date in Airtable shows as a small ad tucked in the corner
+   (a bar at the bottom on phones) through that date, Victoria time, then disappears on its own.
+   Its picture is /featured/<listing id>.jpg if there is one; without it the ad is text only.
+   One at a time (picked at random if several); the close button hides it for the rest of the visit. */
+var FEAT=[];
+function spotlight(){
+  var now=new Date(),local=new Date(now.getTime()-now.getTimezoneOffset()*6e4).toISOString().slice(0,10),orgs=D.orgs||{},el=$("feat");
+  var mon=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],closed="";
+  try{closed=sessionStorage.getItem("vf-ad-closed")||""}catch(e){}
+  FEAT=LIST.filter(function(x){return x.featured&&x.featured>=local&&closed.indexOf(x.id)<0});
+  if(!FEAT.length){el.hidden=true;return}
+  var x=FEAT[Math.floor(Math.random()*FEAT.length)],o=x.o,url=VF.orgUrl(x.org,orgs)+"#item-"+base(x.id),d=x.featured.split("-");
+  var title=x.title.replace(/\s*\(until [^)]*\)\s*$/i,"");
+  el.innerHTML='<div class="ad-top"><span class="ad-k">Featured</span><button type="button" class="ad-x" aria-label="Close featured ad">×</button></div>'
+    +'<a class="ad-link" href="'+esc(url)+'"><img class="ad-img" src="/featured/'+esc(base(x.id))+'.jpg" alt="'+esc(title+", "+VF.short(o))+'" onerror="this.parentNode.parentNode.classList.add(\'noimg\');this.remove()">'
+    +'<span class="ad-txt"><b>'+esc(title)+'</b><span>'+esc(VF.short(o))+' · until '+mon[+d[1]-1]+' '+(+d[2])+'</span></span>'
+    +'<span class="ad-go">See details <span aria-hidden="true">→</span></span></a>';
+  el.querySelector(".ad-x").onclick=function(){el.hidden=true;try{sessionStorage.setItem("vf-ad-closed",closed+" "+x.id)}catch(e){}};
+  el.hidden=false;
+}
 function load(d){
   if(!d||!Array.isArray(d.listings))return false;
   var today=new Date().toISOString().slice(0,10),orgs=d.orgs||{};
@@ -385,6 +406,7 @@ function load(d){
   if(cats.indexOf(st.cat)<0)st.cat="";
   $("cats").innerHTML=[""].concat(cats).map(function(c){return '<button type="button" class="chip" data-cat="'+esc(c)+'" aria-pressed="'+(c===st.cat)+'">'+(c?esc(c):"All")+'</button>'}).join("");
   COUNT={};var seen={};LIST.forEach(function(x){var t=VF.topId(x.org,orgs),k=t+'|'+base(x.id);if(!seen[k]){seen[k]=1;COUNT[t]=(COUNT[t]||0)+1}});
+  spotlight();
   READY=true;render();
   /* Arriving at /wish-list from the top bar: jump straight to the list (only the first time it loads). */
   if(WISH_ARRIVAL){WISH_ARRIVAL=false;var r=$("rt");if(r&&r.scrollIntoView)r.scrollIntoView({block:"start"})}

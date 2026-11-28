@@ -156,3 +156,11 @@ Every page's `og:image` points to `icons/og.png` (the year-round image). From No
 it points to `icons/og-holiday.png` ("Give what's needed this season", with snowflakes). To switch back, replace
 `og-holiday.png` with `og.png` in all six HTML pages and restore the `og:image:alt` text
 ("Victoria Freebies: Have something to donate? Find out exactly who needs it.").
+
+## Featured ad
+
+Give a Donation Listing a **Featured until** date in Airtable and it shows as a small "Featured" ad tucked in the
+bottom-right corner of the home page (a slim bar along the bottom on phones) through that date, Victoria time, then
+disappears on its own. One at a time (random if several). Visitors can close it for the rest of their visit. It links
+to the item on the charity's page. Its picture is `featured/<listing record id>.jpg` (a square image, about 640px);
+without a picture it shows the title and charity as text. It hides while the map is full screen.
