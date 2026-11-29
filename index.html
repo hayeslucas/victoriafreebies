@@ -372,7 +372,7 @@ function keepQ(){try{history.replaceState(null,"",($("wishonly").checked?"/wish-
 window.VFSearch=function(v){$("q").value=v;st.q=v.trim();st.shown=12;keepQ();render()};
 function submit(){st.q=$("q").value.trim();st.shown=12;keepQ();render();if(st.q){var r=$("rt");if(r.scrollIntoView)r.scrollIntoView({behavior:"smooth",block:"start"})}}
 /* Featured ad: a listing with a "Featured until" date in Airtable shows as a small ad tucked in the corner
-   (a bar at the bottom on phones) through that date, Victoria time, then disappears on its own.
+   through that date, Victoria time, then disappears on its own. Not shown on phones (screens under 768px).
    Its picture is /featured/<listing id>.jpg if there is one; without it the ad is text only.
    One at a time (picked at random if several); the close button hides it for the rest of the visit. */
 var FEAT=[];
@@ -381,7 +381,7 @@ function spotlight(){
   var mon=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],closed="";
   try{closed=sessionStorage.getItem("vf-ad-closed")||""}catch(e){}
   FEAT=LIST.filter(function(x){return x.featured&&x.featured>=local&&closed.indexOf(x.id)<0});
-  if(!FEAT.length){el.hidden=true;return}
+  if(!FEAT.length||matchMedia("(max-width:767px)").matches){el.hidden=true;return}
   var x=FEAT[Math.floor(Math.random()*FEAT.length)],o=x.o,url=VF.orgUrl(x.org,orgs)+"#item-"+base(x.id),d=x.featured.split("-");
   var title=x.title.replace(/\s*\(until [^)]*\)\s*$/i,"");
   el.innerHTML='<div class="ad-top"><span class="ad-k">Featured</span><button type="button" class="ad-x" aria-label="Close featured ad">×</button></div>'
