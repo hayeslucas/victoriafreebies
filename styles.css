@@ -414,3 +414,4 @@ html.mapopen .ad{display:none}
 .howlink{white-space:nowrap;font:600 .85em system-ui,sans-serif;color:var(--brand)}
 html{scroll-behavior:smooth}#how{scroll-margin-top:80px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.check .hint{display:block;font-weight:400;color:var(--mute);font-size:.78em;line-height:1.2}
