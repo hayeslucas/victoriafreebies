@@ -2,6 +2,8 @@
 // Serves org.html with this charity's title, description and a plain list of its needs filled in,
 // so search engines and link previews see the real page. org.js then draws the full page as usual.
 // If anything goes wrong it serves org.html unchanged, which still works for visitors.
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { buildData } from "./listings.js";
 import { SITE, esc, topOrgs } from "./_seo.js";
 
@@ -11,7 +13,11 @@ let shell = null;
 export async function GET(req) {
   const url = new URL(req.url);
   const want = (url.searchParams.get("slug") || "").toLowerCase();
-  if (!shell) shell = await (await fetch(new URL("/org", url.origin))).text();
+  // org.html is bundled with this function (vercel.json "includeFiles"); fetching it over the web is the fallback.
+  if (!shell) {
+    try { shell = await readFile(join(process.cwd(), "org.html"), "utf8"); }
+    catch (e) { const h = await (await fetch(new URL("/org", url.origin))).text(); if (h.includes('id="page"')) shell = h; else return new Response(h, { status: 502 }); }
+  }
   let html = shell, status = 200;
   try {
     const t = process.env.AIRTABLE_TOKEN && want ? topOrgs(await buildData()).find((x) => x.slug === want) : null;

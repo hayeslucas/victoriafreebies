@@ -13,5 +13,10 @@
       "source": "/sitemap.xml",
       "destination": "/api/sitemap"
     }
-  ]
+  ],
+  "functions": {
+    "api/orgpage.js": {
+      "includeFiles": "org.html"
+    }
+  }
 }
