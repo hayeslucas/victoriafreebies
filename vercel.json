@@ -8,10 +8,6 @@
     {
       "source": "/org/:slug",
       "destination": "/org"
-    },
-    {
-      "source": "/share/:slug",
-      "destination": "/share"
     }
   ]
 }
