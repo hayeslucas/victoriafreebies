@@ -96,7 +96,7 @@ var KINDOF={drill:"tool",saw:"tool",hammer:"tool",wrench:"tool",screwdriver:"too
    mattress, a "bath seat" isn't a car seat. They're glued into one word in both the search and the listings, so
    "mattress" doesn't find air mattresses but "air mattress" still does. Add pairs here when a search finds the wrong thing. */
 var COMP=[[/\bair mattress(es)?\b/g,"airmattress"],[/\bdish soaps?\b/g,"dishsoap"],[/\b(dish|tea) towels?\b/g,"$1towel towel"],
-  [/\bpaper towels?\b/g,"papertowel"],[/\bsleeping pads?\b/g,"sleepingpad"],[/\bsleeping bags?\b/g,"sleepingbag"],[/\b(car|bath|toilet) seats?\b/g,"$1seat"],
+  [/\bpaper towels?\b/g,"papertowel"],[/\bsleeping pads?\b/g,"sleepingpad"],[/\bsleeping bags?\b/g,"sleepingbag"],[/\b(car|bath|toilet|shower) seats?\b/g,"$1seat"],[/\bcans\b/g,"canned"],[/\b(fruit|pudding) cups?\b/g,"$1cup"],
   [/\bshop vacs?\b/g,"shopvac"],[/\b(garbage|freezer) bags?\b/g,"$1bag"],[/\bhanging clothes\b/g,"hangingclothes"],[/\b(hair|nail) clippers?\b/g,"$1clipper clipper"],
   [/\bcoffee (tables?|makers?|mugs?|urns?)\b/g,"coffee$1 $1"],[/\btable (linens?|cloths?)\b/g,"tablelinen"],[/\btable lamps?\b/g,"tablelamp lamp"],[/\blaminating sheets?\b/g,"laminatingsheet"],[/\b(shower|high|wheel) ?chairs?\b/g,"$1chair"],
   [/\bbed ?sheets?\b/g,"bedsheet sheet"],[/\bfood (processors?|containers?|storage)\b/g,"food$1 $1"],[/\bgrooming tools?\b/g,"groomingtool"],[/\btable and floor lamps\b/g,"lamps"],[/\bheat lamps?\b/g,"heatlamp"],[/\b(baking|cookie) sheets?\b/g,"bakingsheet"],[/\bvideo ?games?\b/g,"videogame"],[/\b(pet|dog|cat) beds?\b/g,"$1bed"]];
