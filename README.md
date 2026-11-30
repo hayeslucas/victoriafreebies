@@ -176,3 +176,9 @@ Weak matches come last. With no search, the mixed list also prefers drop-off-rea
 `.claude/settings.json` lets Claude Code sessions in this repository read Airtable and create or update records without
 asking each time. Deleting records, changing fields or tables, and editing automations are not on the list, so they
 still ask first.
+
+## Search engines
+
+- `robots.txt` points to `/sitemap.xml`, which `api/sitemap.js` builds from the live listings: the main pages plus one page per charity.
+- `/org/<charity>` is served by `api/orgpage.js`: the normal `org.html`, with that charity's own title, description, canonical link and a plain list of its needs filled in, so Google and link previews see real content. `org.js` then draws the full page as before. If Airtable can't be reached it serves `org.html` unchanged; an unknown charity gets a 404.
+- Google Search Console: verify the domain with a DNS TXT record in Namecheap, then submit `https://victoriafreebies.ca/sitemap.xml`.
