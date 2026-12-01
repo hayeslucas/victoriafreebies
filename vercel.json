@@ -12,6 +12,14 @@
     {
       "source": "/sitemap.xml",
       "destination": "/api/sitemap"
+    },
+    {
+      "source": "/donate",
+      "destination": "/api/itempage"
+    },
+    {
+      "source": "/donate/:item",
+      "destination": "/api/itempage?item=:item"
     }
   ],
   "functions": {

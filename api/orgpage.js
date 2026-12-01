@@ -40,3 +40,6 @@ export async function GET(req) {
   } catch (e) { console.error(e); }
   return new Response(html, { status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": CACHE } });
 }
+
+// Some checkers send HEAD before GET; answer it the same way (the body is dropped for HEAD).
+export const HEAD = GET;
