@@ -19,12 +19,13 @@
   function howTo(x) {
     var o = x.o, mode = x.dropoff || (o.address ? "ready" : "phone");
     if (mode === "email") return o.email ? "email" : o.phone ? "call" : "none"; // "Email first": never fall back to the address
-    if (mode === "ready") return o.address ? "drop" : o.phone ? "arrange" : "none";
+    if (mode === "ready") return o.address ? "drop" : o.website ? "online" : o.phone ? "arrange" : "none"; // no street address but a website (e.g. a gift tree you shop online): "Give online"
     return o.phone ? "call" : o.address ? "drop" : "none";
   }
   function spotBox(x) {
     var o = x.o, h = howTo(x);
     if (h === "drop") return '<div class="spot"><p class="k">Drop it off at</p><p class="big">' + addressLink(o.address) + "</p>" + (o.hours ? '<p class="hrs">' + esc(o.hours) + "</p>" : "") + "</div>";
+    if (h === "online") return '<div class="spot"><p class="k">Give online</p><p class="big"><a href="' + esc(o.website) + '" target="_blank" rel="noopener">' + esc(String(o.website).replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")) + "</a></p></div>";
     if (h === "arrange") return '<div class="spot"><p class="k">Call to arrange a drop-off</p><p class="big">' + linkPhones(o.phone) + "</p></div>";
     if (h === "call") return '<div class="spot"><p class="k">Call first</p><p class="big">' + linkPhones(o.phone) + "</p></div>";
     if (h === "email") return '<div class="spot"><p class="k">Email first</p><p class="big">' + emailLink(o.email) + "</p></div>";
@@ -35,6 +36,7 @@
   function siteLine(x, o) {
     var h = howTo({ dropoff: x.dropoff, o: o }), name = '<b class="sname">' + esc(short(o)) + "</b>";
     if (h === "drop") return '<li>' + name + '<span class="saddr">' + addressLink(o.address) + "</span>" + (o.hours ? '<span class="shrs">' + esc(o.hours) + "</span>" : "") + "</li>";
+    if (h === "online") return '<li>' + name + '<span class="sphone"><a href="' + esc(o.website) + '" target="_blank" rel="noopener">Give online</a></span></li>';
     if (h === "call" || h === "arrange") return '<li>' + name + '<span class="sphone">' + linkPhones(o.phone) + "</span></li>";
     if (h === "email") return '<li>' + name + '<span class="sphone">' + emailLink(o.email) + "</span></li>";
     return '<li>' + name + "<span>Contact details coming soon</span></li>";
