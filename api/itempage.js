@@ -60,7 +60,6 @@ function page({ title, desc, canonical, h1, sub, body, noindex }) {
 <meta name="description" content="${esc(desc)}"><link rel="canonical" href="${canonical}">${noindex ? '<meta name="robots" content="noindex">' : ""}
 <meta property="og:site_name" content="Victoria Freebies"><meta property="og:type" content="website"><meta property="og:title" content="${esc(h1)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${canonical}">
 ${ICONS}
-<meta property="og:image" content="${SITE}/icons/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/styles.css">
 <style>.itemhow{list-style:none;padding:0;margin:0 0 4px;font:17px/1.45 system-ui,sans-serif}.itemhow li{margin:2px 0}.itemlinks{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;font:16px system-ui,sans-serif}.itemlinks a{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none}.itemlinks a:hover{border-color:var(--brand);color:var(--brand)}</style>
 <script defer src="/_vercel/insights/script.js"></script>
