@@ -10,3 +10,6 @@ export async function GET() {
     pages.map((p) => `  <url><loc>${SITE}${p}</loc></url>`).join("\n") + `\n</urlset>\n`;
   return new Response(xml, { headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400" } });
 }
+
+// Some checkers send HEAD before GET; answer it the same way (the body is dropped for HEAD).
+export const HEAD = GET;
