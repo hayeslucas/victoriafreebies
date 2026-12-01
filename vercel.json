@@ -7,7 +7,16 @@
     },
     {
       "source": "/org/:slug",
-      "destination": "/org"
+      "destination": "/api/orgpage?slug=:slug"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/sitemap"
     }
-  ]
+  ],
+  "functions": {
+    "api/orgpage.js": {
+      "includeFiles": "org.html"
+    }
+  }
 }
