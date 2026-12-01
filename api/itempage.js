@@ -42,6 +42,7 @@ function how(l, o) {
   if (l.dropoff === "phone" && o.phone) return `<b>Call first:</b> ${esc(o.phone)}`;
   if (l.dropoff === "email" && o.email) return `<b>Email first:</b> ${esc(o.email)}`;
   if (o.address) return `<b>Drop off:</b> ${esc(o.address)}${o.hours ? " · " + esc(o.hours) : ""}`;
+  if (o.website) return `<b>Give online:</b> <a href="${esc(o.website)}" rel="noopener">${esc(o.website.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</a>`;
   return o.phone ? `<b>Call:</b> ${esc(o.phone)}` : "";
 }
 function card(g, orgs) {
