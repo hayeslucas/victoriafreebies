@@ -5,7 +5,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { buildData } from "./listings.js";
-import { SITE, esc, topOrgs } from "./_seo.js";
+import { SITE, esc, slug, topOrgs } from "./_seo.js";
 
 const CACHE = "public, s-maxage=600, stale-while-revalidate=86400";
 let shell = null;
@@ -20,7 +20,12 @@ export async function GET(req) {
   }
   let html = shell, status = 200;
   try {
-    const t = process.env.AIRTABLE_TOKEN && want ? topOrgs(await buildData()).find((x) => x.slug === want) : null;
+    const tops = process.env.AIRTABLE_TOKEN && want ? topOrgs(await buildData()) : [];
+    const t = tops.find((x) => x.slug === want);
+    // Short links for posts: /org/<short name> (e.g. /org/vyes, /org/big-brothers-big-sisters) sends people to the
+    // full page, so there's still only one address per charity for Google.
+    const short = !t && tops.filter((x) => x.org.short && slug(x.org.short) === want);
+    if (short && short.length === 1) return new Response(null, { status: 301, headers: { Location: `/org/${short[0].slug}`, "Cache-Control": CACHE } });
     if (t) {
       const name = t.org.short || t.org.name, titles = [...new Set(t.listings.map((l) => l.title))];
       const list = titles.slice(0, 6).join(", ").toLowerCase() + (titles.length > 6 ? " and more" : "");
