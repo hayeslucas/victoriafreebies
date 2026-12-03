@@ -40,7 +40,16 @@ Airtable is the source of truth for charities, listings and outreach status. The
   - Drop-off values: "Drop off during our hours: Donors can come any time you're open." / "Call first: Donors phone before coming in." / "Email first: Donors email before coming in."
 - **Outreach Tracker** tblZc9B3ZVADqfwwQ: charity fldLL8n0YrqEczMVE, outreach status fldkqVrVQL9NAElfA, research flddv6KmqZP29iLxu, website fldv2hKntaQnescU7, next step fld9V1FGs6XT7bXQF, notes fld7bdAHC7tuZzZVV. Prospects being researched; listed charities are tracked in Organizations.
 - **Searches** tblncMQsqrg4G9guP: query fld7XKe0TcDvAECQk, results fld0giOoTFwoSBPAG, time fldKf1RIFTB8hwU2D.
+- **Clicks** tblgEmPnqmTKR8Abz: action fldblW0RCNyfh6JaV (Directions / Call / Email / Website), charity fldhbtAbQXQVJqc4c (link to Organizations), where fldLywFzL3qMaS6q0 (Search / Charity page / Map), time fldNPLMGdNkILlg0h. One row per tap on a charity's contact details: the closest sign of a real donation.
 - Automations must be turned on by Lucas in the Airtable UI.
+- Automations (7):
+  - Log a search (wfloZ7CxWd6e0cmrj): webhook from `api/search.js` (AIRTABLE_SEARCH_HOOK) → row in Searches.
+  - Log a click (wflRmpVcApbTauZhE): webhook from `api/click.js` (AIRTABLE_CLICK_HOOK) → row in Clicks.
+  - Charity listed (wflbIEw9O5KzaPLzZ): Listed email = Send now → emails the charity its page, sets Sent.
+  - Email me: new donation request (wflCZvYJsOsQicfhM): new Submission Intake row → email to hello@.
+  - Approved submission (wflTuWZH67KPxKsDt): Submission Intake approved → finds/creates the charity and a live listing.
+  - Email me: listing update submitted (wfltHno2ZbS9MoyWG): new Updates row → email to hello@.
+  - Update form (wflvG4HBQum5Bfkhd): Updates "filled" → listing Resolved; "still needed" → Last Confirmed today.
 
 ## Code map
 
