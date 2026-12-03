@@ -50,5 +50,5 @@ Airtable is the source of truth for charities, listings and outreach status. The
 
 ## How Lucas likes to work
 
-- One chat per kind of job: Listings, Site & search, Outreach, Social, Growth & media, Weekly check-in.
+- One chat per kind of job: VF · Listings, VF · Site & search (search logic, bugs, merges), VF · Page design (how pages look and read), VF · Outreach, VF · Social, VF · Growth & media, and VF · Everything else for quick questions, setup (DNS, email, accounts) and anything that fits nowhere else.
 - End a chat with a short handoff note (done / pending) to paste into the next one.
