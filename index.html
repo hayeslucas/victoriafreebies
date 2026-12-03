@@ -93,7 +93,7 @@ function words(s){return String(s||"").toLowerCase().replace(/[^a-z\s]/g," ").sp
 var SYN=["coat jacket parka","couch sofa loveseat","blanket comforter duvet quilt bedding","sheet linen","toiletry toiletries","tv television","computer laptop","kid child children","clothe clothing apparel","pant jean trouser","sweater hoodie sweatshirt","shoe sneaker","hat toque beanie","glove mitten","dish plate","cup mug","dresser drawer","bookcase bookshelf","tampon menstrual period","walker rollator","toy game","bra lingerie","phone smartphone iphone cellphone","tablet ipad","book novel","dvd cd media","food grocery","stroller pram"].map(words);
 /* One-way: a drill is a tool, but not every tool is a drill. A listing for "tools" matches "drill" (a little weaker),
    while "tools" doesn't match a hedge trimmer just because it's a power tool. */
-var KINDOF={drill:"tool",saw:"tool",hammer:"tool",wrench:"tool",screwdriver:"tool",sander:"tool",toolbox:"tool",
+var KINDOF={drill:"tool",saw:"tool",hammer:"tool",wrench:"tool",screwdriver:"tool",sander:"tool",toolbox:"tool",chisel:"tool",clamp:"tool",sawhorse:"tool",level:"tool",
   pen:"stationery",pencil:"stationery",highlighter:"stationery",china:"dish(?:es)?",dollhouse:"toy"}; // pens are stationery, china is dishes, a dollhouse is a toy
 /* Two-word names where the first word changes the meaning: "dish soap" isn't dishes, an "air mattress" isn't a bed
    mattress, a "bath seat" isn't a car seat. They're glued into one word in both the search and the listings, so
@@ -102,7 +102,8 @@ var COMP=[[/\bair mattress(es)?\b/g,"airmattress"],[/\bdish soaps?\b/g,"dishsoap
   [/\bpaper towels?\b/g,"papertowel"],[/\bsleeping pads?\b/g,"sleepingpad"],[/\bsleeping bags?\b/g,"sleepingbag"],[/\b(car|bath|toilet|shower) seats?\b/g,"$1seat"],[/\bcans\b/g,"canned"],[/\b(fruit|pudding) cups?\b/g,"$1cup"],
   [/\bshop vacs?\b/g,"shopvac"],[/\b(garbage|freezer) bags?\b/g,"$1bag"],[/\bhanging clothes\b/g,"hangingclothes"],[/\b(hair|nail) clippers?\b/g,"$1clipper clipper"],
   [/\bcoffee (tables?|makers?|mugs?|urns?)\b/g,"coffee$1 $1"],[/\btable (linens?|cloths?)\b/g,"tablelinen"],[/\btable lamps?\b/g,"tablelamp lamp"],[/\blaminating sheets?\b/g,"laminatingsheet"],[/\b(shower|high|wheel) ?chairs?\b/g,"$1chair"],
-  [/\bbed ?sheets?\b/g,"bedsheet sheet"],[/\bfood (processors?|containers?|storage)\b/g,"food$1 $1"],[/\bgrooming tools?\b/g,"groomingtool"],[/\btable and floor lamps\b/g,"lamps"],[/\bheat lamps?\b/g,"heatlamp"],[/\b(baking|cookie) sheets?\b/g,"bakingsheet"],[/\bvideo ?games?\b/g,"videogame"],[/\b(pet|dog|cat) beds?\b/g,"$1bed"],[/\bdoll ?(house|houses)\b/g,"dollhouse"]];
+  [/\bbed ?sheets?\b/g,"bedsheet sheet"],[/\bfood (processors?|containers?|storage)\b/g,"food$1 $1"],[/\bgrooming tools?\b/g,"groomingtool"],[/\btable and floor lamps\b/g,"lamps"],[/\bheat lamps?\b/g,"heatlamp"],[/\b(baking|cookie) sheets?\b/g,"bakingsheet"],[/\bvideo ?games?\b/g,"videogame"],[/\b(pet|dog|cat) beds?\b/g,"$1bed"],[/\bdoll ?(house|houses)\b/g,"dollhouse"],
+  [/\b(carpentry|carpenter'?s?|woodworking|wood ?working|woodwork|workshop|shop) tools?\b/g,"tools"],[/\b(table|mitre|miter|circular|band|scroll|chop|hack|hand) ?saws?\b/g,"saw"]];
 function comp(s){s=String(s||"").toLowerCase();COMP.forEach(function(c){s=s.replace(c[0],c[1])});return s}
 function syn(w){var o=[];SYN.forEach(function(g){if(g.indexOf(w)>-1)o=o.concat(g)});return o}
 /* Which category an item belongs to, so its catch-all listings can be added. Keep these in step with the Airtable categories. */
@@ -119,6 +120,7 @@ var CATOF={"Clothing":"coat jacket parka outerwear winter rain clothe clothing a
 var CATW={};Object.keys(CATOF).forEach(function(k){words(CATOF[k]).forEach(function(w){CATW[w]=k})});
 /* Listings whose title is the category itself ("Clothing", "Household goods", "Apartment-sized furniture"). */
 var BROAD={"Clothing":["clothing","clothe","apparel"],"Household":["household"],"Furniture":["furniture"],"Electronics":["electronic"],"Food":["food"],"Hygiene":["toiletry","hygiene"],"Family & Kids":["family"],"Camping Gear":["camping"],"Garden":["garden","gardening","yard"],"Sports":["sport"]};
+var GARDENW=words("garden gardening yard lawn hedge kitchen");
 var PETW=words("pet dog cat puppy kitten animal litter kibble leash collar");
 var STOP=["the","and","for","of","my","some","old","used","new","or","a","to","in","with","need","needed","product","products","set","sets"]; // "cleaning products", "dining set": the first word is the thing
 var NAMESTOP=["victoria","society","the","and","of","for","house","centre","program","store","thrift","food","bank","church","street","pantry","community","cooperative","wood","woods"]; // "wood" shouldn't find everything at Fairway Woods
@@ -131,8 +133,9 @@ var EXCL={},TITLE={};
 /* "No mattresses" also rules a place out for someone searching beds (most people giving a bed bring the mattress). */
 var EXREL={bed:["mattress","mattresses"],beds:["mattress","mattresses"],mattress:["bed","beds"],mattresses:["bed","beds"]};
 function excludes(x,qw){
-  var no=words(comp(unwanted(x.items)+" "+(x.sites||[x.o]).map(function(o){return unwanted(o.notes)}).join(" ")));
-  return no.length&&qw.some(function(w){return no.indexOf(w)>-1||(EXREL[w]||[]).some(function(r){return no.indexOf(r)>-1})});
+  var no=words(comp(unwanted(x.items)+" "+(x.sites||[x.o]).map(function(o){return unwanted(o.notes)}).join(" "))),tt=words(comp(x.title));
+  return no.length&&qw.some(function(w){if(tt.indexOf(w)>-1)return false; // "Tools … No powder-actuated tools" still takes tools
+    return no.indexOf(w)>-1||(EXREL[w]||[]).some(function(r){return no.indexOf(r)>-1})});
 }
 function wanted(items){return String(items||"").split(/(?<=[.;])\s+/).filter(function(p){return !/^(no|not)\b/i.test(p)}).join(" ")}
 /* Direct score for one listing: word in the title 7, in the details 6, synonym 5, charity name 5, category name 5; a bonus when every word matches. */
@@ -148,7 +151,7 @@ function score(x,q){
     else if(t.indexOf(w)>-1)b=6;
     else if(syn(w).some(function(v){return v!==w&&t.indexOf(v)>-1}))b=5;
     else if(k.indexOf(w)>-1||syn(w).some(function(v){return k.indexOf(v)>-1}))b=5; // "Search words" in Airtable (hidden), e.g. lawn mower on a garden-tools listing
-    else if(KINDOF[w]&&new RegExp("(^|[^a-z])(?<!(garden|gardening|yard) )"+KINDOF[w]+"s?\\b").test(comp(x.title+" "+wanted(x.items)+" "+x.kw)))b=4; // "tools" or "power tools", not "garden tools"
+    else if(KINDOF[w]&&new RegExp("(^|[^a-z])(?<!(garden|gardening|yard|kitchen) )"+KINDOF[w]+"s?\\b").test(comp(x.title+" "+wanted(x.items)+" "+x.kw)))b=4; // "tools" or "power tools", not "garden tools"
     else if(c.indexOf(w)>-1||syn(w).some(function(v){return c.indexOf(v)>-1}))b=3; // you typed the category itself ("food", "clothes"): below listings that name the item
     if(NAMESTOP.indexOf(w)<0&&n.indexOf(w)>-1)b=Math.max(b,5);
     if(b)hit++;s+=b;
@@ -161,6 +164,8 @@ function score(x,q){
   TITLE[x.id]=qw.every(function(w){return tt.indexOf(w)>-1||syn(w).some(function(v){return tt.indexOf(v)>-1})}); // the title itself names it (or a synonym)
   var isPet=x.category==="Pet Supplies"||t.some(function(v){return PETW.indexOf(v)>-1}),wantsPet=qw.some(function(w){return PETW.indexOf(w)>-1});
   if(wantsPet&&!isPet)return 0;
+  /* "tools" (carpentry, power tools...) when you didn't say garden: listings that only take garden or kitchen tools go last. */
+  if(s&&qw.indexOf("tool")>-1&&!qw.some(function(w){return GARDENW.indexOf(w)>-1})&&/\btools?\b/.test(comp(x.title+" "+wanted(x.items)+" "+x.kw))&&!/\btools?\b/.test(comp(x.title+" "+wanted(x.items)+" "+x.kw).replace(/\b(garden|gardening|yard|kitchen|powered garden|small yard and garden) tools?\b/g,"")))s=1;
   if(wantsPet&&isPet&&s)s+=10;
   if(s&&isPet&&!wantsPet)s=1;
   return s;
