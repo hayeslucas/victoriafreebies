@@ -78,7 +78,7 @@
       : (function () { var h = VF.howTo({ dropoff: x0.dropoff, o: o });
           return '<p class="mp-how"><b>' + (h === "email" ? "Email first" : "Call first") + "</b> " + (h === "email" ? VF.emailLink(o.email) : VF.linkPhones(o.phone || "")) + "</p>"; })();
     var titles = p.items.slice(0, 4).map(function (x) { return "<li>" + esc(x.title) + "</li>"; }).join("") + (p.items.length > 4 ? "<li>and " + (p.items.length - 4) + " more</li>" : "");
-    return '<div class="mp"><p class="mp-name"><a href="' + esc(url) + '">' + esc(VF.where(o)) + "</a></p>" + how +
+    return '<div class="mp" data-org="' + esc(p.id) + '"><p class="mp-name"><a href="' + esc(url) + '">' + esc(VF.where(o)) + "</a></p>" + how +
       '<p class="mp-k">' + count(p.items.length) + '</p><ul class="mp-items">' + titles + "</ul>" +
       '<p class="mp-links"><a href="' + esc(url) + '">See all their needs →</a>' + (p.drop ? ' <a href="' + esc(VF.mapsUrl(o.address)) + '" target="_blank" rel="noopener">Directions ↗</a>' : "") + "</p></div>";
   }

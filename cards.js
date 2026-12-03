@@ -22,24 +22,25 @@
     if (mode === "ready") return o.address ? "drop" : o.website ? "online" : o.phone ? "arrange" : "none"; // no street address but a website (e.g. a gift tree you shop online): "Give online"
     return o.phone ? "call" : o.address ? "drop" : "none";
   }
+  function orgAttr(o) { return o && o.id ? ' data-org="' + esc(o.id) + '"' : ""; }
   function spotBox(x) {
-    var o = x.o, h = howTo(x);
-    if (h === "drop") return '<div class="spot"><p class="k">Drop it off at</p><p class="big">' + addressLink(o.address) + "</p>" + (o.hours ? '<p class="hrs">' + esc(o.hours) + "</p>" : "") + "</div>";
-    if (h === "online") return '<div class="spot"><p class="k">Give online</p><p class="big"><a href="' + esc(o.website) + '" target="_blank" rel="noopener">' + esc(String(o.website).replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")) + "</a></p></div>";
-    if (h === "arrange") return '<div class="spot"><p class="k">Call to arrange a drop-off</p><p class="big">' + linkPhones(o.phone) + "</p></div>";
-    if (h === "call") return '<div class="spot"><p class="k">Call first</p><p class="big">' + linkPhones(o.phone) + "</p></div>";
-    if (h === "email") return '<div class="spot"><p class="k">Email first</p><p class="big">' + emailLink(o.email) + "</p></div>";
+    var o = x.o, h = howTo(x), d = orgAttr(o);
+    if (h === "drop") return '<div class="spot"' + d + '><p class="k">Drop it off at</p><p class="big">' + addressLink(o.address) + "</p>" + (o.hours ? '<p class="hrs">' + esc(o.hours) + "</p>" : "") + "</div>";
+    if (h === "online") return '<div class="spot"' + d + '><p class="k">Give online</p><p class="big"><a class="givelink" href="' + esc(o.website) + '" target="_blank" rel="noopener">' + esc(String(o.website).replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")) + "</a></p></div>";
+    if (h === "arrange") return '<div class="spot"' + d + '><p class="k">Call to arrange a drop-off</p><p class="big">' + linkPhones(o.phone) + "</p></div>";
+    if (h === "call") return '<div class="spot"' + d + '><p class="k">Call first</p><p class="big">' + linkPhones(o.phone) + "</p></div>";
+    if (h === "email") return '<div class="spot"' + d + '><p class="k">Email first</p><p class="big">' + emailLink(o.email) + "</p></div>";
     return '<div class="spot none"><p class="k">Contact details coming soon</p></div>';
   }
   /* One listing at several shops (e.g. Beacon's three thrift shops): one card, the first shop shown in full,
      the others in a drop-down. Each shop follows the same rule as a single card (call-first shows no address). */
   function siteLine(x, o) {
     var h = howTo({ dropoff: x.dropoff, o: o }), name = '<b class="sname">' + esc(short(o)) + "</b>";
-    if (h === "drop") return '<li>' + name + '<span class="saddr">' + addressLink(o.address) + "</span>" + (o.hours ? '<span class="shrs">' + esc(o.hours) + "</span>" : "") + "</li>";
-    if (h === "online") return '<li>' + name + '<span class="sphone"><a href="' + esc(o.website) + '" target="_blank" rel="noopener">Give online</a></span></li>';
-    if (h === "call" || h === "arrange") return '<li>' + name + '<span class="sphone">' + linkPhones(o.phone) + "</span></li>";
-    if (h === "email") return '<li>' + name + '<span class="sphone">' + emailLink(o.email) + "</span></li>";
-    return '<li>' + name + "<span>Contact details coming soon</span></li>";
+    if (h === "drop") return '<li' + orgAttr(o) + '>' + name + '<span class="saddr">' + addressLink(o.address) + "</span>" + (o.hours ? '<span class="shrs">' + esc(o.hours) + "</span>" : "") + "</li>";
+    if (h === "online") return '<li' + orgAttr(o) + '>' + name + '<span class="sphone"><a class="givelink" href="' + esc(o.website) + '" target="_blank" rel="noopener">Give online</a></span></li>';
+    if (h === "call" || h === "arrange") return '<li' + orgAttr(o) + '>' + name + '<span class="sphone">' + linkPhones(o.phone) + "</span></li>";
+    if (h === "email") return '<li' + orgAttr(o) + '>' + name + '<span class="sphone">' + emailLink(o.email) + "</span></li>";
+    return '<li' + orgAttr(o) + '>' + name + "<span>Contact details coming soon</span></li>";
   }
   function multiSpot(x) {
     var sites = x.sites, h = howTo({ dropoff: x.dropoff, o: sites[0] }), n = sites.length;
@@ -115,6 +116,33 @@
   function short(o) { return (o && (o.short || o.name)) || ""; }
   /* "Mount Edwards · Cool Aid" for a site, just "Our Place" for a charity on its own. */
   function where(o) { return short(o) + (o && o.parent ? " · " + (o.parentShort || o.parent) : ""); }
+
+  /* Contact clicks: when someone taps Directions (an address), a phone number, an email address or "Give online"
+     for a charity, send /api/click the charity and which button. It adds a row to the Clicks table in Airtable,
+     a sign a donation is on its way. Once per charity and button per visit, only from the live site.
+     Nothing about the person is sent. The charity comes from the nearest data-org (or the org page's
+     id="site-<charity>") around the link; links outside a charity's box (footer, share menu) are ignored. */
+  var CLICKED = {}, PAGE = /^\/org\b/.test(location.pathname) ? "Charity page" : "Search";
+  function clickKind(a) {
+    var h = a.getAttribute("href") || "";
+    if (/^tel:/i.test(h)) return "Call";
+    if (/^mailto:[^?]/i.test(h)) return "Email";
+    if (a.classList.contains("maplink") || /maps\.apple\.com|google\.[a-z.]+\/maps/i.test(h)) return "Directions";
+    if (a.classList.contains("givelink")) return "Website";
+    return "";
+  }
+  function track(e) {
+    var a = e.target.closest && e.target.closest("a[href]"); if (!a || location.hostname.indexOf("victoriafreebies.ca") < 0) return;
+    var kind = clickKind(a), box = kind && a.closest("[data-org],[id^='site-rec']");
+    var org = box && (box.getAttribute("data-org") || box.id.replace(/^site-/, ""));
+    if (!org || !/^rec[A-Za-z0-9]{14}$/.test(org) || CLICKED[org + kind]) return;
+    CLICKED[org + kind] = 1;
+    var where = a.closest(".mp") ? "Map" : PAGE;
+    var body = JSON.stringify({ org: org, action: kind, where: where });
+    try { if (!(navigator.sendBeacon && navigator.sendBeacon("/api/click", new Blob([body], { type: "application/json" })))) fetch("/api/click", { method: "POST", headers: { "Content-Type": "application/json" }, body: body, keepalive: true }); } catch (err) { /* never break the link */ }
+  }
+  document.addEventListener("click", track, true);
+  document.addEventListener("auxclick", track, true); // middle-click "open in new tab"
 
   window.VF = { linkText: linkText, short: short, where: where, emailLink: emailLink, esc: esc, mapsUrl: mapsUrl, linkPhones: linkPhones, addressLink: addressLink, howTo: howTo, spot: spot, topId: topId, slug: slug, orgUrl: orgUrl, share: share, SHARE_ICON: SHARE_ICON };
 })();
