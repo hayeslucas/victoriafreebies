@@ -1,0 +1,54 @@
+# Victoria Freebies: working notes for Claude
+
+Victoria Freebies (victoriafreebies.ca) helps people in Victoria, BC find which charities need the items they want to give.
+Static site on Vercel; listings come from Airtable. The owner is Lucas. This repo is public: never put personal details here.
+
+## Standing rules
+
+**Privacy**
+- Never put Lucas's personal email anywhere (site, emails, external services, commits). Public address: hello@victoriafreebies.ca. Outreach emails are signed lucas@victoriafreebies.ca.
+
+**Git and deploys**
+- Work on a `claude/...` branch and open a PR. Merge only when Lucas says "merge".
+- After a merge, check Vercel for a new production deployment (team team_t3lwgTVhosl6lYbBc0qZPv3u, project victoriafreebies). The GitHub webhook sometimes misses; if no production deploy appears, create one from github hayeslucas/victoriafreebies ref main, target production.
+- GitHub access is `gh api` REST only (no `gh pr` etc).
+
+**Charities and listings**
+- Ask before adding a charity unless Lucas says "add" or "yes". Research one org per turn.
+- Call them "charities", never "groups". Neutral, practical tone.
+- Say specifically what a charity takes. Don't list what they can't take, except one "Not taken: ..." sentence in org notes when search needs it to exclude results.
+- Case for support: one short sentence about who benefits. No program names. Sounds like something a donor wants to give to.
+- Call-first and email-first listings show no address.
+- Don't link charity forms. Ignore gift-card asks. Skip faith-based pregnancy centres.
+- Item pages must not clutter the site.
+
+**Social and graphics**
+- Comment line: "So cool! 🙌 Anything left over after? Find a charity that needs it 💚 victoriafreebies.ca"
+- Share graphics go to charities as email attachments only, never posted online by us.
+- Posts send people to victoriafreebies.ca (or the charity's short link /org/<short-name>) for drop-off details instead of listing them.
+
+**People**
+- Use they/them for anyone whose pronouns aren't stated.
+
+## Airtable (base appgw8rdpxxxGmWG3)
+
+Airtable is the source of truth for charities, listings and outreach status. The token lives in Vercel env vars, not here.
+
+- **Organizations** tbl5P54dhVqE7yqZM: name fld2jjf0sa3qU5NFc, short name fld2Ze8WffnRgRx9f, phone fldUUNdANQuiEhaRU, public email fldNd2FXnHvq8x4Ev, address fldERugbFTWakgFLU, hours fldn9qsoJgjE793Jn, website fld8kMmJu0Y9s4RZm, notes fldDYgz4NJJM44ziv, donate link fldHUMhogSdDRKrcP, contact email fldfpl1Pfa9tAGpbM, contact name fldq47Z3ax3wxNxjx.
+  - **Listed email** fld89IqWKjhRFt3Z3: Not sent yet / Send now / Sent / Contact another way / Skip. "Send now" triggers the "you're listed" automation (wflbIEw9O5KzaPLzZ), which emails Send to (fldIk2847vrUulxc7) the Page link (fldgbA53WQf2s2aGC) and flips it to Sent. When adding a new charity, set Not sent yet. Branches that share a parent page get Skip.
+- **Donation Listings** tblco5ktO1b8RHWdT: title fld3CrfSICeY5ohAE, org link fldkWSeFmAttZzkeq, drop-off fldjV2qVZHJQOuNil, wish list fldZyRvKY1UQN0a6s, items fldJhbzWV0Y4ftROz, case for support fld50E7eRJq2Vo82e, search words fldRQYxOcSWC7hPTp (note the lowercase c), expires fldUf929jkl9X2adv, featured until fldVfgkd8tr97CAjT.
+  - Drop-off values: "Drop off during our hours: Donors can come any time you're open." / "Call first: Donors phone before coming in." / "Email first: Donors email before coming in."
+- **Outreach Tracker** tblZc9B3ZVADqfwwQ: charity fldLL8n0YrqEczMVE, outreach status fldkqVrVQL9NAElfA, research flddv6KmqZP29iLxu, website fldv2hKntaQnescU7, next step fld9V1FGs6XT7bXQF, notes fld7bdAHC7tuZzZVV. Prospects being researched; listed charities are tracked in Organizations.
+- **Searches** tblncMQsqrg4G9guP: query fld7XKe0TcDvAECQk, results fld0giOoTFwoSBPAG, time fldKf1RIFTB8hwU2D.
+- Automations must be turned on by Lucas in the Airtable UI.
+
+## Code map
+
+- `index.html`: home page and search. Search rules: SYN (true synonyms), KINDOF (one-way "is a kind of"), COMP (glue multi-word phrases), CATOF, BROAD, STOP, NAMESTOP, GARDENW, PETW; excludes()/unwanted() read "No…/Not…" sentences; score().
+- `cards.js`: listing cards (shared with org pages). `org.html` + `org.js`: charity pages. `api/`: Vercel functions (listings, orgpage with short-link redirects, itempage, sitemap). `api/_seo.js` slug() must match cards.js slug().
+- Test search locally: `python3 -m http.server`, route `/api/listings` to a saved copy of the live JSON with Playwright (pre-installed; don't reinstall).
+
+## How Lucas likes to work
+
+- One chat per kind of job: Listings, Site & search, Outreach, Social, Growth & media, Weekly check-in.
+- End a chat with a short handoff note (done / pending) to paste into the next one.
