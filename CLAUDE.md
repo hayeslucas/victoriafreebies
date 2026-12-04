@@ -35,7 +35,7 @@ Static site on Vercel; listings come from Airtable. The owner is Lucas. This rep
 Airtable is the source of truth for charities, listings and outreach status. The token lives in Vercel env vars, not here.
 
 - **Organizations** tbl5P54dhVqE7yqZM: name fld2jjf0sa3qU5NFc, short name fld2Ze8WffnRgRx9f, phone fldUUNdANQuiEhaRU, public email fldNd2FXnHvq8x4Ev, address fldERugbFTWakgFLU, hours fldn9qsoJgjE793Jn, website fld8kMmJu0Y9s4RZm, notes fldDYgz4NJJM44ziv, donate link fldHUMhogSdDRKrcP, contact email fldfpl1Pfa9tAGpbM, contact name fldq47Z3ax3wxNxjx.
-  - **Listed email** fld89IqWKjhRFt3Z3: Not sent yet / Send now / Sent / Contact another way / Skip. "Send now" triggers the "you're listed" automation (wflbIEw9O5KzaPLzZ), which emails Send to (fldIk2847vrUulxc7) the Page link (fldgbA53WQf2s2aGC) and flips it to Sent. When adding a new charity, set Not sent yet. Branches that share a parent page get Skip.
+  - **Listed email** fld89IqWKjhRFt3Z3: Not sent yet / Send now / Sent / Contact another way / Skip. "You're listed" emails are sent by hand from the VF · Outreach chat to Send to (fldIk2847vrUulxc7) with the Page link (fldgbA53WQf2s2aGC); set Sent after sending. Don't use "Send now": its automation is off because Airtable's email step can't reach non-collaborators. When adding a new charity, set Not sent yet. Branches that share a parent page get Skip.
 - **Donation Listings** tblco5ktO1b8RHWdT: title fld3CrfSICeY5ohAE, org link fldkWSeFmAttZzkeq, drop-off fldjV2qVZHJQOuNil, wish list fldZyRvKY1UQN0a6s, items fldJhbzWV0Y4ftROz, case for support fld50E7eRJq2Vo82e, search words fldRQYxOcSWC7hPTp (note the lowercase c), expires fldUf929jkl9X2adv, featured until fldVfgkd8tr97CAjT.
   - Drop-off values: "Drop off during our hours: Donors can come any time you're open." / "Call first: Donors phone before coming in." / "Email first: Donors email before coming in."
 - **Outreach Tracker** tblZc9B3ZVADqfwwQ: charity fldLL8n0YrqEczMVE, outreach status fldkqVrVQL9NAElfA, research flddv6KmqZP29iLxu, website fldv2hKntaQnescU7, next step fld9V1FGs6XT7bXQF, notes fld7bdAHC7tuZzZVV. Prospects being researched; listed charities are tracked in Organizations.
@@ -45,7 +45,7 @@ Airtable is the source of truth for charities, listings and outreach status. The
 - Automations (7):
   - Log a search (wfloZ7CxWd6e0cmrj): webhook from `api/search.js` (AIRTABLE_SEARCH_HOOK) → row in Searches.
   - Log a click (wflRmpVcApbTauZhE): webhook from `api/click.js` (AIRTABLE_CLICK_HOOK) → row in Clicks.
-  - Charity listed (wflbIEw9O5KzaPLzZ): Listed email = Send now → emails the charity its page, sets Sent.
+  - Charity listed (wflbIEw9O5KzaPLzZ): OFF. Airtable's Send email step fails for non-collaborator recipients, so these emails go out by hand from VF · Outreach.
   - Email me: new donation request (wflCZvYJsOsQicfhM): new Submission Intake row → email to hello@.
   - Approved submission (wflTuWZH67KPxKsDt): Submission Intake approved → finds/creates the charity and a live listing.
   - Email me: listing update submitted (wfltHno2ZbS9MoyWG): new Updates row → email to hello@.
