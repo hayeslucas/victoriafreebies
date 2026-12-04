@@ -37,5 +37,12 @@ export const ITEMS = [
   { slug: "tools", name: "tools", short: "tools", q: "tools", match: W("tools?|hardware|power tools?"), not: /grooming tools?|kitchen tools?/i },
   { slug: "backpacks", name: "a backpack", short: "backpacks and bags", q: "backpack", match: W("backpacks?|duffle bags?|luggage|suitcases?") },
   { slug: "pet-supplies", name: "pet supplies", short: "pet food and supplies", q: "pet food", match: W("pet food|pet beds?|pet carriers?|pet supplies|dog|cat|kibble"), pet: true },
+  { slug: "printers", name: "a printer", short: "printers", q: "printer", match: W("printers?|scanners?|ink cartridges?|toner") },
+  { slug: "vacuums", name: "a vacuum", short: "vacuums", q: "vacuum", match: W("vacuums?|vacuum cleaners?") },
+  { slug: "lamps", name: "a lamp", short: "lamps", q: "lamp", match: W("lamps?|floor lamps?|table lamps?|lighting"), broad: /furniture|household/i },
+  { slug: "christmas-decorations", name: "Christmas decorations", short: "Christmas and holiday decorations", q: "christmas decorations", match: W("christmas decorations?|holiday decorations?|christmas trees?|ornaments?|decorations?") },
+  { slug: "work-clothes", name: "suits and work clothes", short: "suits and work clothes", q: "suit", match: W("suits?|blazers?|dress shirts?|dress pants|work clothes|workwear|business attire|professional (clothing|attire)|interview clothes"), not: /bathing suits?|swim ?suits?|snow ?suits?|wet ?suits?/i },
+  { slug: "craft-supplies", name: "craft and sewing supplies", short: "craft and sewing supplies", q: "fabric", match: W("fabric|yarn|wool|knitting|sewing|quilting|craft supplies|art supplies|crafts?"), not: /steel wool|wool socks?|wool blankets?/i },
+  { slug: "school-supplies", name: "school supplies", short: "school supplies", q: "school supplies", match: W("school supplies|stationery|pens|pencils|notebooks?|binders?|highlighters?|markers|crayons") },
   { slug: "mobility-aids", name: "mobility aids", short: "walkers, wheelchairs and mobility aids", q: "walker", match: W("walkers?|wheelchairs?|crutch(es)?|canes?|bath seats?|commodes?|scooters?|rollators?") },
 ];
