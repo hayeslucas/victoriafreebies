@@ -6,7 +6,7 @@ Static site on Vercel; listings come from Airtable. The owner is Lucas. This rep
 ## Standing rules
 
 **Privacy**
-- Never put Lucas's personal email anywhere (site, emails, external services, commits). Public address: hello@victoriafreebies.ca. Outreach emails are signed lucas@victoriafreebies.ca.
+- Never put Lucas's personal email anywhere (site, emails, external services, commits). Public address: hello@victoriainkind.ca. Outreach emails are signed lucas@victoriafreebies.ca.
 
 **Git and deploys**
 - Work on a `claude/...` branch and open a PR. Merge only when Lucas says "merge".
