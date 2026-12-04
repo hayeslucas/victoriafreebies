@@ -7,9 +7,9 @@ import { SITE, esc, slug } from "./_seo.js";
 import { ITEMS } from "./_items.js";
 
 const CACHE = "public, s-maxage=600, stale-while-revalidate=86400";
-const TOP = "<div class=\"topbar\" id=\"topbar\"><nav class=\"wrap\" aria-label=\"Main\"><a class=\"logo\" href=\"/\"><svg class=\"logo-mark\" viewBox=\"0 0 32 32\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"28\" height=\"28\" rx=\"9\"/><path d=\"M16 24s-7.5-4.6-7.5-9.6A4.1 4.1 0 0 1 16 12a4.1 4.1 0 0 1 7.5 2.4C23.5 19.4 16 24 16 24z\"/></svg><span>Victoria Freebies</span></a><div class=\"navlinks\"><span class=\"navpill\" aria-hidden=\"true\"></span><a href=\"/\"><svg class=\"ico\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"8.5\" cy=\"8.5\" r=\"5.5\"/><path d=\"m13 13 4.5 4.5\"/></svg>Search</a><a href=\"/wish-list\">Wish List<span class=\"new\" aria-label=\"new\">NEW</span></a><a href=\"/org\"><span class=\"full\">All Charities</span><span class=\"short\">Charities</span></a><a href=\"/about\">About</a></div></nav></div>";
-const FOOT = "<footer><div class=\"wrap\">Victoria Freebies is a community project. Spot something out of date? Email <a href=\"mailto:hello@victoriafreebies.ca\">hello@victoriafreebies.ca</a>. \u00b7 <a href=\"/charities\">For charities</a> \u00b7 <a href=\"/about\">About</a></div></footer>";
-const ICONS = "<link rel=\"icon\" href=\"/icons/favicon.svg\" type=\"image/svg+xml\"><link rel=\"icon\" href=\"/icons/favicon-32.png\" sizes=\"32x32\" type=\"image/png\"><link rel=\"apple-touch-icon\" href=\"/icons/apple-touch-icon.png\"><link rel=\"manifest\" href=\"/site.webmanifest\"><meta name=\"theme-color\" content=\"#0b5d57\">\n<meta property=\"og:image\" content=\"https://victoriafreebies.ca/icons/og.png\"><meta property=\"og:image:width\" content=\"1200\"><meta property=\"og:image:height\" content=\"630\"><meta property=\"og:image:alt\" content=\"Victoria Freebies: Have something to donate? Find out exactly who needs it.\"><meta name=\"twitter:card\" content=\"summary_large_image\">";
+const TOP = "<div class=\"topbar\" id=\"topbar\"><nav class=\"wrap\" aria-label=\"Main\"><a class=\"logo\" href=\"/\"><svg class=\"logo-mark\" viewBox=\"0 0 32 32\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"28\" height=\"28\" rx=\"9\"/><path d=\"M16 24s-7.5-4.6-7.5-9.6A4.1 4.1 0 0 1 16 12a4.1 4.1 0 0 1 7.5 2.4C23.5 19.4 16 24 16 24z\"/></svg><span>Victoria In Kind</span></a><div class=\"navlinks\"><span class=\"navpill\" aria-hidden=\"true\"></span><a href=\"/\"><svg class=\"ico\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><circle cx=\"8.5\" cy=\"8.5\" r=\"5.5\"/><path d=\"m13 13 4.5 4.5\"/></svg>Search</a><a href=\"/wish-list\">Wish List<span class=\"new\" aria-label=\"new\">NEW</span></a><a href=\"/org\"><span class=\"full\">All Charities</span><span class=\"short\">Charities</span></a><a href=\"/about\">About</a></div></nav></div>";
+const FOOT = "<footer><div class=\"wrap\">Victoria In Kind is a community project. Spot something out of date? Email <a href=\"mailto:hello@victoriafreebies.ca\">hello@victoriafreebies.ca</a>. \u00b7 <a href=\"/charities\">For charities</a> \u00b7 <a href=\"/about\">About</a></div></footer>";
+const ICONS = "<link rel=\"icon\" href=\"/icons/favicon.svg\" type=\"image/svg+xml\"><link rel=\"icon\" href=\"/icons/favicon-32.png\" sizes=\"32x32\" type=\"image/png\"><link rel=\"apple-touch-icon\" href=\"/icons/apple-touch-icon.png\"><link rel=\"manifest\" href=\"/site.webmanifest\"><meta name=\"theme-color\" content=\"#0b5d57\">\n<meta property=\"og:image\" content=\"https://victoriainkind.ca/icons/og.png\"><meta property=\"og:image:width\" content=\"1200\"><meta property=\"og:image:height\" content=\"630\"><meta property=\"og:image:alt\" content=\"Victoria In Kind: Have something to donate? Find out exactly who needs it.\"><meta name=\"twitter:card\" content=\"summary_large_image\">";
 
 // A sentence that starts with "No" or "Not" ("No pillows.") is what a charity does NOT take.
 const sentences = (s) => String(s || "").split(/(?<=[.;])\s+/);
@@ -59,7 +59,7 @@ function page({ title, desc, canonical, h1, sub, body, noindex }) {
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}"><link rel="canonical" href="${canonical}">${noindex ? '<meta name="robots" content="noindex">' : ""}
-<meta property="og:site_name" content="Victoria Freebies"><meta property="og:type" content="website"><meta property="og:title" content="${esc(h1)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${canonical}">
+<meta property="og:site_name" content="Victoria In Kind"><meta property="og:type" content="website"><meta property="og:title" content="${esc(h1)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${canonical}">
 ${ICONS}
 <link rel="stylesheet" href="/styles.css">
 <style>.itemhow{list-style:none;padding:0;margin:0 0 4px;font:17px/1.45 system-ui,sans-serif}.itemhow li{margin:2px 0}.itemlinks{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;font:16px system-ui,sans-serif}.itemlinks a{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none}.itemlinks a:hover{border-color:var(--brand);color:var(--brand)}</style>
@@ -89,7 +89,7 @@ export async function GET(req) {
   let html;
   if (!item) {
     html = page({
-      title: "Where to donate in Victoria, BC · Victoria Freebies",
+      title: "Where to donate in Victoria, BC · Victoria In Kind",
       desc: "Find which Victoria, BC charities need the things you want to give away: furniture, clothing, towels, books, toys and more.",
       canonical: `${SITE}/donate`, h1: "Where to donate in Victoria, BC",
       sub: `Pick an item to see which local charities are asking for it right now. Or <a href="/">search for anything</a>.`,
@@ -100,7 +100,7 @@ export async function GET(req) {
     const names = [...new Set(groups.map((g) => { const t = data.orgs[topOf(g.l.org, data.orgs)] || {}; return t.short || t.name; }))];
     const cap = item.name.charAt(0).toUpperCase() + item.name.slice(1);
     html = page({
-      title: `Where to donate ${item.name} in Victoria, BC · Victoria Freebies`,
+      title: `Where to donate ${item.name} in Victoria, BC · Victoria In Kind`,
       desc: n ? `${names.length} Victoria charit${names.length === 1 ? "y is" : "ies are"} asking for ${item.short} right now, including ${names.slice(0, 3).join(", ")}. See what they need and how to drop it off.` : `See which Victoria, BC charities need ${item.short}, and how to donate.`,
       canonical: `${SITE}/donate/${item.slug}`, h1: `Where to donate ${item.name} in Victoria, BC`,
       sub: n ? `${names.length} local charit${names.length === 1 ? "y is" : "ies are"} asking for ${esc(item.short)} right now. Updated as charities change what they need.` : `No charity is asking for ${esc(item.short)} right now. Check back soon, or <a href="/">search for something else</a>.`,

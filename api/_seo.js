@@ -1,7 +1,7 @@
 // Shared helpers for the search-engine routes (/org/<charity> pages and /sitemap.xml).
 // Charity pages are built in the browser by org.js; these routes add the charity's own title,
 // description and a plain list of its needs to the HTML, so Google sees real content for each page.
-export const SITE = "https://victoriafreebies.ca";
+export const SITE = "https://victoriainkind.ca";
 // Same as slug() in cards.js: keep the two in step or links will break.
 export const slug = (name) => String(name || "").toLowerCase().replace(/\([^)]*\)/g, " ").replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 export const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);

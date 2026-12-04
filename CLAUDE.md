@@ -1,6 +1,6 @@
-# Victoria Freebies: working notes for Claude
+# Victoria In Kind: working notes for Claude
 
-Victoria Freebies (victoriafreebies.ca) helps people in Victoria, BC find which charities need the items they want to give.
+Victoria In Kind (VictoriaInKind.ca) helps people in Victoria, BC find which charities need the items they want to give. Formerly Victoria Freebies: victoriafreebies.ca permanently redirects (308) to the same path on victoriainkind.ca. Keep victoriafreebies.ca renewed, and keep its mail (MX) records. The GitHub repo and Vercel project are still named victoriafreebies.
 Static site on Vercel; listings come from Airtable. The owner is Lucas. This repo is public: never put personal details here.
 
 ## Standing rules
@@ -23,9 +23,9 @@ Static site on Vercel; listings come from Airtable. The owner is Lucas. This rep
 - Item pages must not clutter the site.
 
 **Social and graphics**
-- Comment line: "So cool! 🙌 Anything left over after? Find a charity that needs it 💚 victoriafreebies.ca"
+- Comment line: "So cool! 🙌 Anything left over after? Find a charity that needs it 💚 VictoriaInKind.ca"
 - Share graphics go to charities as email attachments only, never posted online by us.
-- Posts send people to victoriafreebies.ca (or the charity's short link /org/<short-name>) for drop-off details instead of listing them.
+- Posts send people to VictoriaInKind.ca (or the charity's short link VictoriaInKind.ca/org/<short-name>) for drop-off details instead of listing them.
 
 **People**
 - Use they/them for anyone whose pronouns aren't stated.

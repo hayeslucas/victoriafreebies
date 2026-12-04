@@ -29,7 +29,7 @@ export async function GET(req) {
     if (t) {
       const name = t.org.short || t.org.name, titles = [...new Set(t.listings.map((l) => l.title))];
       const list = titles.slice(0, 6).join(", ").toLowerCase() + (titles.length > 6 ? " and more" : "");
-      const title = `Donate to ${name} in Victoria, BC: what they need · Victoria Freebies`;
+      const title = `Donate to ${name} in Victoria, BC: what they need · Victoria In Kind`;
       const desc = `${t.org.name} needs ${list}. See exactly what they’re asking for and how to donate in Victoria, BC.`;
       const page = `${SITE}/org/${t.slug}`;
       html = html

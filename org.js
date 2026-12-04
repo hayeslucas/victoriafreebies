@@ -33,9 +33,9 @@
     ids.sort(function (a, b) { return count[b] - count[a] || orgs[a].name.localeCompare(orgs[b].name); }); // most needs first
     var all = {}; ids.forEach(function (id) { Object.keys(causes[id] || {}).forEach(function (c) { all[c] = (all[c] || 0) + 1; }); });
     var causeList = Object.keys(all).sort(function (a, b) { return all[b] - all[a] || a.localeCompare(b); });
-    document.title = "Local charities · Victoria Freebies";
+    document.title = "Local charities · Victoria In Kind";
     $("oname").textContent = "Local charities";
-    $("osub").textContent = "Every charity on Victoria Freebies, and how many needs each has posted right now.";
+    $("osub").textContent = "Every charity on Victoria In Kind, and how many needs each has posted right now.";
     $("page").innerHTML = '<p class="orgcta">Are you a charity? <a href="/charities">Post your needs <span aria-hidden="true">→</span></a></p>' +
       '<div class="dirtools"><label class="sr" for="dirq">Search charities</label><input id="dirq" type="search" placeholder="Search charities or items" autocomplete="off" value="' + esc(DIR.q) + '">' +
       (causeList.length ? '<label class="sr" for="dircause">Cause</label><select id="dircause"><option value="">All causes</option>' + causeList.map(function (c) {
@@ -62,7 +62,7 @@
   }
 
   function notFound() {
-    document.title = "Charity not found · Victoria Freebies";
+    document.title = "Charity not found · Victoria In Kind";
     $("oname").textContent = "We couldn’t find that charity";
     $("osub").textContent = "It may have changed its name, or it has no requests right now.";
     $("page").innerHTML = '<p><a class="bigbtn" href="/org">See all charities</a> <a class="bigbtn alt" href="/">Search for an item</a></p>';
@@ -85,7 +85,7 @@
     mine.forEach(function (x) { uniq[base(x.id)] = 1; });
     var n = Object.keys(uniq).length;
 
-    document.title = nick + " · Victoria Freebies";
+    document.title = nick + " · Victoria In Kind";
     $("oname").textContent = name;
     $("osub").textContent = n + " need" + (n > 1 ? "s" : "") + " right now" + (multi ? ", across " + locs.length + " locations." : ".");
     $("oactions").innerHTML =
@@ -146,9 +146,9 @@
     $("page").onclick = function (e) {
       var b = e.target.closest && e.target.closest("button[data-site]"); if (!b) return;
       var o = orgs[b.getAttribute("data-site")], n = mine.filter(function (x) { return x.org === b.getAttribute("data-site"); }).length;
-      VF.share(b, VF.short(o) + " (" + nick + ") on Victoria Freebies", VF.short(o) + " (" + nick + ") has " + n + " need" + (n > 1 ? "s" : "") + " right now:", location.pathname + "#site-" + b.getAttribute("data-site"));
+      VF.share(b, VF.short(o) + " (" + nick + ") on Victoria In Kind", VF.short(o) + " (" + nick + ") has " + n + " need" + (n > 1 ? "s" : "") + " right now:", location.pathname + "#site-" + b.getAttribute("data-site"));
     };
-    $("sharepage").onclick = function () { VF.share(this, nick + " on Victoria Freebies", "Here’s everything " + nick + " needs right now:", location.pathname); };
+    $("sharepage").onclick = function () { VF.share(this, nick + " on Victoria In Kind", "Here’s everything " + nick + " needs right now:", location.pathname); };
 
     /* Arriving from a shared link or an "also takes" link to one item: bring it into view and highlight it. */
     var el = location.hash && document.getElementById(location.hash.slice(1));

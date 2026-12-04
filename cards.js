@@ -132,7 +132,7 @@
     return "";
   }
   function track(e) {
-    var a = e.target.closest && e.target.closest("a[href]"); if (!a || location.hostname.indexOf("victoriafreebies.ca") < 0) return;
+    var a = e.target.closest && e.target.closest("a[href]"); if (!a || !/(^|\.)victoria(inkind|freebies)\.ca$/.test(location.hostname)) return;
     var kind = clickKind(a), box = kind && a.closest("[data-org],[id^='site-rec']");
     var org = box && (box.getAttribute("data-org") || box.id.replace(/^site-/, ""));
     if (!org || !/^rec[A-Za-z0-9]{14}$/.test(org) || CLICKED[org + kind]) return;
