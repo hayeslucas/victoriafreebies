@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://victoriafreebies.ca/sitemap.xml
+Sitemap: https://victoriainkind.ca/sitemap.xml

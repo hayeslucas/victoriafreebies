@@ -1,4 +1,4 @@
-# Victoria Freebies
+# Victoria In Kind
 
 A one-page site: donors search for an item and see which Greater Victoria charities want it.
 
@@ -109,7 +109,7 @@ appear on the site's category buttons exactly as written.
 Changes show up within about 10 minutes. Vercel's CDN caches the API response
 (`s-maxage=600`), so Airtable is called about once every 10 minutes no matter how much traffic the site gets.
 
-Charities submit new listings at **victoriafreebies.ca/post** and changes at **/update** (`post.html`, `update.html`).
+Charities submit new listings at **VictoriaInKind.ca/post** and changes at **/update** (`post.html`, `update.html`).
 Each page embeds an Airtable form (Donation Request Form `pagYtNiHWxy6HWE64`, Update or remove a request `pagHqujgGW1WxH8uR`),
 so the address bar stays on our domain. Both forms must be shared as "Anyone with the link" in Airtable or the embed won't load.
 The embed doesn't resize itself: if a form gets much longer, raise `.af-post`/`.af-up` heights in `styles.css`.
@@ -126,7 +126,7 @@ with no cookies. Searches show up as page views with `?q=…` in the address. Se
 **Search log.** Vercel's analytics doesn't keep the search words, so the site logs them itself. When someone stops
 typing for 2.5 seconds, `index.html` (`logSearch`) sends the words, how many listings and charities matched, and
 where (Search, Wish List or Map) to `/api/search`. That forwards them to the Airtable automation **Log a search**,
-which adds a row to the **Searches** table. Each search is sent once per visit, and only from victoriafreebies.ca
+which adds a row to the **Searches** table. Each search is sent once per visit, and only from the live site
 (not local testing). Nothing about the person is sent. The webhook address is the Vercel environment variable
 `AIRTABLE_SEARCH_HOOK`; without it, nothing is logged. Each search uses one Airtable automation run.
 
@@ -181,5 +181,5 @@ still ask first.
 
 - `robots.txt` points to `/sitemap.xml`, which `api/sitemap.js` builds from the live listings: the main pages plus one page per charity.
 - `/org/<charity>` is served by `api/orgpage.js`: the normal `org.html`, with that charity's own title, description, canonical link and a plain list of its needs filled in, so Google and link previews see real content. `org.js` then draws the full page as before. If Airtable can't be reached it serves `org.html` unchanged; an unknown charity gets a 404.
-- Google Search Console: verify the domain with a DNS TXT record in Namecheap, then submit `https://victoriafreebies.ca/sitemap.xml`.
+- Google Search Console: verify the domain with a DNS TXT record in Namecheap, then submit `https://victoriainkind.ca/sitemap.xml`.
 - **Item pages for Google** (`/donate/<item>`, e.g. `/donate/couch`, plus an index at `/donate`): "Where to donate a couch in Victoria, BC", built from the live listings by `api/itempage.js`. Not linked from the site's menus; search engines find them through the sitemap, which only includes items at least one charity is asking for right now. The items and the words each one matches are in `api/_items.js` (`match`, `not` for look-alike phrases like "table linens", `broad` for catch-all listings such as "Furniture"). A listing whose details say "No <item>" is left out.

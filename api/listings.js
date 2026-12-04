@@ -86,7 +86,7 @@ async function geocode(addr) {
   let hit = null;
   try {
     const u = "https://nominatim.openstreetmap.org/search?" + new URLSearchParams({ q: q.replace(/^\s*[#\w-]+\s*[-\u2013]\s*(?=\d)/, ""), format: "json", limit: "1", countrycodes: "ca", viewbox: "-123.9,48.8,-123.2,48.25" });
-    const res = await fetch(u, { headers: { "User-Agent": "VictoriaFreebies-map/1.0" }, signal: AbortSignal.timeout(2500) });
+    const res = await fetch(u, { headers: { "User-Agent": "VictoriaInKind-map/1.0" }, signal: AbortSignal.timeout(2500) });
     const d = res.ok ? await res.json() : [];
     if (d && d[0]) hit = [Number(d[0].lat), Number(d[0].lon)];
   } catch (e) { /* no position this time; the place is just left off the map */ }
