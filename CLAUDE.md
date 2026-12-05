@@ -56,6 +56,7 @@ Airtable is the source of truth for charities, listings and outreach status. The
 - `index.html`: home page and search. Search rules: SYN (true synonyms), KINDOF (one-way "is a kind of"), COMP (glue multi-word phrases), CATOF, BROAD, STOP, NAMESTOP, GARDENW, PETW; excludes()/unwanted() read "No…/Not…" sentences; score().
 - `cards.js`: listing cards (shared with org pages). `org.html` + `org.js`: charity pages. `api/`: Vercel functions (listings, orgpage with short-link redirects, itempage, sitemap). `api/_seo.js` slug() must match cards.js slug().
 - Test search locally: `python3 -m http.server`, route `/api/listings` to a saved copy of the live JSON with Playwright (pre-installed; don't reinstall).
+- When tuning search, run the recent queries from the Searches table on both main and the branch, and ship only if every changed result is an intended fix. A wrong result is worse than none: glue misleading phrases with COMP ("air conditioner" isn't hair conditioner, "stuffed animals" aren't pets, "deck boards" aren't board games).
 
 ## How Lucas likes to work
 
