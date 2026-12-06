@@ -383,8 +383,9 @@ function submit(){st.q=$("q").value.trim();st.shown=12;keepQ();render();if(st.q)
    through that date, Victoria time, then disappears on its own. Not shown on phones (screens under 768px).
    Its picture is /featured/<listing id>.jpg if there is one; without it the ad is text only.
    One at a time (picked at random if several); the close button hides it for the rest of the visit. */
-var FEAT=[];
+var FEAT=[],SHOW_FEATURED=false; /* Off for now (Dec 2026). Set to true to bring the featured ad back. */
 function spotlight(){
+  if(!SHOW_FEATURED){$("feat").hidden=true;return}
   var now=new Date(),local=new Date(now.getTime()-now.getTimezoneOffset()*6e4).toISOString().slice(0,10),orgs=D.orgs||{},el=$("feat");
   var mon=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],closed="";
   try{closed=sessionStorage.getItem("vf-ad-closed")||""}catch(e){}

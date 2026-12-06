@@ -157,6 +157,8 @@ year-round: previews get cached and reshared long after a season ends. `icons/og
 
 ## Featured ad
 
+**Off for now.** `SHOW_FEATURED` in `index.html` is `false`, so no ad shows whatever the Featured until dates say. Set it to `true` to bring it back.
+
 Give a Donation Listing a **Featured until** date in Airtable and it shows as a small "Featured" ad tucked in the
 bottom-right corner of the home page (desktop and tablet only, not on phones) through that date, Victoria time, then
 disappears on its own. One at a time (random if several). Visitors can close it for the rest of their visit. It links
