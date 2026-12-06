@@ -123,12 +123,20 @@ Every page loads Vercel Web Analytics (`/_vercel/insights/script.js`): page view
 with no cookies. Searches show up as page views with `?q=…` in the address. See it in the Vercel project → Analytics.
 
 
-**Search log.** Vercel's analytics doesn't keep the search words, so the site logs them itself. When someone stops
-typing for 2.5 seconds, `index.html` (`logSearch`) sends the words, how many listings and charities matched, and
-where (Search, Wish List or Map) to `/api/search`. That forwards them to the Airtable automation **Log a search**,
-which adds a row to the **Searches** table. Each search is sent once per visit, and only from the live site
-(not local testing). Nothing about the person is sent. The webhook address is the Vercel environment variable
-`AIRTABLE_SEARCH_HOOK`; without it, nothing is logged. Each search uses one Airtable automation run.
+**Search and click logs.** Vercel's analytics doesn't keep search words, so the site logs them itself, in a free
+Postgres database (Neon, connected to the Vercel project; `DATABASE_URL`). Airtable's free plan has a record limit,
+so raw logs don't go there.
+- *Searches:* when someone stops typing for 2.5 seconds, `index.html` (`logSearch`) sends the words, how many listings
+  and charities matched, and where (Search, Wish List or Map) to `/api/search`, which adds a row to the `searches` table.
+- *Clicks:* a tap on a charity's address, phone, email or Give online link (`cards.js`) goes to `/api/click`, which adds
+  a row to the `clicks` table with the charity's Airtable record ID and which button.
+- Each is sent once per visit, only from the live site. Nothing about the person is saved. `api/_db.js` creates the
+  tables on first use. Until `DATABASE_URL` exists, logs fall back to the old Airtable webhooks.
+- *Weekly summary:* every Monday morning a Vercel cron (`vercel.json`) runs `/api/weekly-summary`, which counts the
+  previous week (Monday to Sunday, Victoria time) and sends one row to Airtable's **Weekly Summary** table through the
+  **Log weekly summary** automation (`AIRTABLE_SUMMARY_HOOK`): top searches, searches with no results, and clicks per
+  charity. It needs `CRON_SECRET`; to redo a week: `curl -H "Authorization: Bearer $CRON_SECRET"
+  "https://victoriainkind.ca/api/weekly-summary?week=2026-11-30"` (add `&dry=1` to see it without sending).
 
 ## Setup on Vercel
 
