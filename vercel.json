@@ -26,5 +26,11 @@
     "api/orgpage.js": {
       "includeFiles": "org.html"
     }
-  }
+  },
+  "crons": [
+    {
+      "path": "/api/weekly-summary",
+      "schedule": "7 16 * * 1"
+    }
+  ]
 }

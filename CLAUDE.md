@@ -39,12 +39,12 @@ Airtable is the source of truth for charities, listings and outreach status. The
 - **Donation Listings** tblco5ktO1b8RHWdT: title fld3CrfSICeY5ohAE, org link fldkWSeFmAttZzkeq, drop-off fldjV2qVZHJQOuNil, wish list fldZyRvKY1UQN0a6s, items fldJhbzWV0Y4ftROz, case for support fld50E7eRJq2Vo82e, search words fldRQYxOcSWC7hPTp (note the lowercase c), expires fldUf929jkl9X2adv, featured until fldVfgkd8tr97CAjT.
   - Drop-off values: "Drop off during our hours: Donors can come any time you're open." / "Call first: Donors phone before coming in." / "Email first: Donors email before coming in."
 - **Outreach Tracker** tblZc9B3ZVADqfwwQ: charity fldLL8n0YrqEczMVE, outreach status fldkqVrVQL9NAElfA, research flddv6KmqZP29iLxu, website fldv2hKntaQnescU7, next step fld9V1FGs6XT7bXQF, notes fld7bdAHC7tuZzZVV. Prospects being researched; listed charities are tracked in Organizations.
-- **Searches** tblncMQsqrg4G9guP: query fld7XKe0TcDvAECQk, results fld0giOoTFwoSBPAG, time fldKf1RIFTB8hwU2D.
-- **Clicks** tblgEmPnqmTKR8Abz: action fldblW0RCNyfh6JaV (Directions / Call / Email / Website), charity fldhbtAbQXQVJqc4c (link to Organizations), where fldLywFzL3qMaS6q0 (Search / Charity page / Map), time fldNPLMGdNkILlg0h. One row per tap on a charity's contact details: the closest sign of a real donation.
+- **Weekly Summary** tbl9KUhYgEo3RWKiQ: week of fldrbBYAoJPobRCua, searches fldmGwkONYXdyhQmJ, no-result searches fldNBX354nV7Zcglq, clicks fldOcHY4kJxNSl7US, top searches fldjaNqTPNyLjsOcG, searches with no results fldq8ACvUPo0x5M0J, clicks per charity fldDLvtifgUom3XPB, charities clicked fldGMEUH0raMgojcd. One row per week, added Mondays by `api/weekly-summary.js`.
+- Raw search and click logs are in Postgres (Neon via Vercel, `DATABASE_URL`), not Airtable: tables `searches` (at, query, results, charities, place) and `clicks` (at, org_id, action, place). The old Airtable Searches and Clicks tables were moved there and emptied.
 - Automations must be turned on by Lucas in the Airtable UI.
-- Automations (7):
-  - Log a search (wfloZ7CxWd6e0cmrj): webhook from `api/search.js` (AIRTABLE_SEARCH_HOOK) → row in Searches.
-  - Log a click (wflRmpVcApbTauZhE): webhook from `api/click.js` (AIRTABLE_CLICK_HOOK) → row in Clicks.
+- Automations:
+  - Log weekly summary (wflMZUD1y6ujUKCNq): webhook from `api/weekly-summary.js` (AIRTABLE_SUMMARY_HOOK) → row in Weekly Summary.
+  - Log a search (wfloZ7CxWd6e0cmrj) and Log a click (wflRmpVcApbTauZhE): retired (logs go to Postgres); turn off.
   - Charity listed (wflbIEw9O5KzaPLzZ): OFF. Airtable's Send email step fails for non-collaborator recipients, so these emails go out by hand from VF · Outreach.
   - Email me: new donation request (wflCZvYJsOsQicfhM): new Submission Intake row → email to hello@.
   - Approved submission (wflTuWZH67KPxKsDt): Submission Intake approved → finds/creates the charity and a live listing.
