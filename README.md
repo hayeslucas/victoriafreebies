@@ -171,6 +171,10 @@ disappears on its own. One at a time (random if several). Visitors can close it 
 to the item on the charity's page. Its picture is `featured/<listing record id>.jpg` (a square image, about 640px, with only big text: it shows at about 240px);
 without a picture it shows the title and charity as text. It hides while the map is full screen.
 
+**Picture style.** A solid deep colour per charity, no illustrations: the charity name in small capitals, a bold
+Inter Display headline of three short lines, a short accent line, then one fact of a few words. No button in the
+picture: the box adds its own "See details".
+
 **Links in listings.** A web address in a listing's Items or a charity's Drop-off Instructions becomes a clickable link,
 shown short (for example "extremeoutreach.com/…"), opening in a new tab. Use it to point donors to a charity's own
 instructions page.
