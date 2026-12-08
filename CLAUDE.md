@@ -1,12 +1,13 @@
 # Victoria In Kind: working notes for Claude
 
-Victoria In Kind (VictoriaInKind.ca) helps people in Victoria, BC find which charities need the items they want to give. Formerly Victoria Freebies: victoriafreebies.ca permanently redirects (308) to the same path on victoriainkind.ca. Keep victoriafreebies.ca renewed, and keep its mail (MX) records. The GitHub repo and Vercel project are still named victoriafreebies.
+Victoria In Kind (VictoriaInKind.ca) helps people in Victoria, BC find which charities need the items they want to give. Formerly Victoria Freebies: victoriafreebies.ca permanently redirects (308) to the same path on victoriainkind.ca. Keep victoriafreebies.ca renewed, and keep its mail working: its addresses still receive (forwarded to Lucas) but are never used to send. The GitHub repo and Vercel project are still named victoriafreebies.
 Static site on Vercel; listings come from Airtable. The owner is Lucas. This repo is public: never put personal details here.
 
 ## Standing rules
 
 **Privacy**
-- Never put Lucas's personal email anywhere (site, emails, external services, commits). Public address: hello@victoriainkind.ca. Outreach emails are signed lucas@victoriafreebies.ca.
+- Never put Lucas's personal email anywhere (site, emails, external services, commits). Public address: hello@victoriainkind.ca.
+- Email: one Private Email mailbox, info@victoriainkind.ca, with aliases hello@ and lucas@. Outreach is sent from info@victoriainkind.ca (no separate Reply-To, so charities reply to info@), signed Lucas; Lucas's replies after that come from lucas@victoriainkind.ca. Never send from or sign with a victoriafreebies.ca address.
 
 **Git and deploys**
 - Work on a `claude/...` branch and open a PR. Merge only when Lucas says "merge".
