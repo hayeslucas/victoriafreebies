@@ -7,7 +7,7 @@ Static site on Vercel; listings come from Airtable. The owner is Lucas. This rep
 
 **Privacy**
 - Never put Lucas's personal email anywhere (site, emails, external services, commits). Public address: hello@victoriainkind.ca.
-- Email: one Private Email mailbox, info@victoriainkind.ca, with aliases hello@ and lucas@. Outreach is sent from info@victoriainkind.ca with Reply-To lucas@victoriainkind.ca, signed Lucas; later replies come from lucas@victoriainkind.ca. Never send from or sign with a victoriafreebies.ca address.
+- Email: one Private Email mailbox, info@victoriainkind.ca, with aliases hello@ and lucas@. Outreach is sent from info@victoriainkind.ca (no separate Reply-To, so charities reply to info@), signed Lucas; Lucas's replies after that come from lucas@victoriainkind.ca. Never send from or sign with a victoriafreebies.ca address.
 
 **Git and deploys**
 - Work on a `claude/...` branch and open a PR. Merge only when Lucas says "merge".
