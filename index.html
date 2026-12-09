@@ -259,7 +259,7 @@ function mixByCharity(rows){
 var LOGGED={},logT;
 function logSearch(q,rows){
   clearTimeout(logT);
-  if(!q||!/(^|\.)victoria(inkind|freebies)\.ca$/.test(location.hostname))return;
+  if(!q||!/(^|\.)victoriainkind\.ca$/.test(location.hostname))return;
   logT=setTimeout(function(){
     var k=q.toLowerCase().trim();if(k.length<2||LOGGED[k])return;LOGGED[k]=1;
     var orgs={};rows.forEach(function(r){orgs[r.x.o.parent||r.x.o.name||r.x.org]=1});
