@@ -37,6 +37,20 @@ Airtable is the source of truth for charities, listings and outreach status. The
 
 - **Organizations** tbl5P54dhVqE7yqZM: name fld2jjf0sa3qU5NFc, short name fld2Ze8WffnRgRx9f, phone fldUUNdANQuiEhaRU, public email fldNd2FXnHvq8x4Ev, address fldERugbFTWakgFLU, hours fldn9qsoJgjE793Jn, website fld8kMmJu0Y9s4RZm, drop-off instructions fldDYgz4NJJM44ziv (shown publicly on every listing), private notes fldkKxQ7Zyi2ooZOb, donate link fldHUMhogSdDRKrcP, contact email fldfpl1Pfa9tAGpbM, contact name fldq47Z3ax3wxNxjx.
   - **Listed email** fld89IqWKjhRFt3Z3: Not sent yet / Send now / Sent / Contact another way / Skip. "You're listed" emails are sent by hand from the VF · Outreach chat to Send to (fldIk2847vrUulxc7) with the Page link (fldgbA53WQf2s2aGC); set Sent after sending. Don't use "Send now": its automation is off because Airtable's email step can't reach non-collaborators. When adding a new charity, set Not sent yet. Branches that share a parent page get Skip.
+    - Template (subject "Your listing is live on Victoria In Kind"). Lucas attaches a generic poster and adds his own signature, so end at "Thank you,":
+      > Hello,
+      >
+      > <Charity> is now listed on Victoria In Kind.
+      >
+      > Your page: VictoriaInKind.ca/org/<short-name>
+      > Listing: <listing title>
+      > Drop-off: <how donors give, e.g. "Email first. Donors email <address> to say what they have before bringing anything in.">
+      >
+      > Please review your page. If any details are incorrect, or you would like to add, change or pause a listing, reply to this email and we will update it.
+      >
+      > I've attached a poster. You're welcome to print it for a community board or share it on social media.
+      >
+      > Thank you,
 - **Donation Listings** tblco5ktO1b8RHWdT: title fld3CrfSICeY5ohAE, org link fldkWSeFmAttZzkeq, drop-off fldjV2qVZHJQOuNil, wish list fldZyRvKY1UQN0a6s, items fldJhbzWV0Y4ftROz, case for support fld50E7eRJq2Vo82e, search words fldRQYxOcSWC7hPTp (note the lowercase c), expires fldUf929jkl9X2adv, featured until fldVfgkd8tr97CAjT.
   - Drop-off values: "Drop off during our hours: Donors can come any time you're open." / "Call first: Donors phone before coming in." / "Email first: Donors email before coming in."
 - **Outreach Tracker** tblZc9B3ZVADqfwwQ: charity fldLL8n0YrqEczMVE, outreach status fldkqVrVQL9NAElfA, research flddv6KmqZP29iLxu, website fldv2hKntaQnescU7, next step fld9V1FGs6XT7bXQF, notes fld7bdAHC7tuZzZVV. Prospects being researched; listed charities are tracked in Organizations.
