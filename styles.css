@@ -266,6 +266,18 @@ header{position:relative}
 .support{margin:10px 0 0;text-align:right;font:600 16px system-ui,sans-serif}
 .support a{color:var(--mute);text-decoration:underline;text-underline-offset:3px}
 .support a:hover,.support a:focus-visible{color:var(--brand)}
+/* Wide screens: the same link as a pill that stays in the bottom-left corner (the featured ad is bottom-right), in the
+   empty margin beside the results: the full wording from 1540px, a short "Help support" from 1180px. Narrower screens
+   keep the quiet text link under the search box instead, so nothing floats over the results. */
+.sup-pill{position:fixed;z-index:40;left:20px;bottom:20px;display:inline-flex;align-items:center;gap:8px;padding:10px 18px 10px 14px;border-radius:999px;font:700 16px system-ui,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);text-decoration:none;box-shadow:0 6px 20px rgb(0 0 0/.1);transition:transform .2s ease,box-shadow .2s ease}
+.sup-pill:hover,.sup-pill:focus-visible{transform:translateY(-2px);box-shadow:0 10px 26px rgb(0 0 0/.14);border-color:var(--brand)}
+.sup-cup{font-size:18px;line-height:1}
+html.mapopen .sup-pill{display:none}
+.sup-short{display:none}
+@media (min-width:1180px){.support{display:none}}
+@media (max-width:1179px){.sup-pill{display:none}}
+@media (max-width:1539px){.sup-long{display:none}.sup-short{display:inline}}
+@media (prefers-reduced-motion:reduce){.sup-pill{transition:none}}
 .fc{position:relative;max-width:900px;margin:-18px auto 26px;padding:0 max(20px,env(safe-area-inset-left,0px));z-index:5}
 .fc-pill{text-decoration:none;position:relative;display:inline-flex;align-items:center;gap:10px;padding:10px 18px 10px 14px;border-radius:999px;font:700 16px system-ui,sans-serif;color:var(--ink);background:var(--card);border:2px solid transparent;
   background-image:linear-gradient(var(--card),var(--card)),conic-gradient(from var(--fcang),var(--brand),#7fd3c8,var(--req),var(--brand));background-origin:border-box;background-clip:padding-box,border-box;
