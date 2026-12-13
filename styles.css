@@ -40,6 +40,7 @@ button.chip{padding:10px 18px;font-size:18px;background:var(--card);color:var(--
 .spot .notes{font-size:15px;line-height:1.45;margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);white-space:pre-line}
 .spot.none{border-color:var(--line);background:var(--card)}.spot.none .k{color:var(--mute)}
 .site{margin:8px 0 0;font:600 18px system-ui,sans-serif}
+.dym{grid-column:1/-1;margin:0 0 12px;color:var(--mute);font-size:18px}
 .empty{background:var(--card);border:2px dashed var(--line);border-radius:16px;padding:24px;text-align:center;margin-bottom:18px;grid-column:1/-1}
 .more{text-align:center;margin:8px 0 0}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
