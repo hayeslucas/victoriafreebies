@@ -1,7 +1,7 @@
 // GET /api/weekly-summary  (Vercel cron, Mondays; see vercel.json)
 // Sums up last week's searches and clicks from Postgres and sends one row to Airtable's Weekly Summary
 // table through the "Log weekly summary" automation's webhook (AIRTABLE_SUMMARY_HOOK):
-// top searches, searches that found nothing, and clicks per charity.
+// top searches, every search of the week (allSearches), searches that found nothing, and clicks per charity.
 // Vercel's cron sends "Authorization: Bearer <CRON_SECRET>". To redo a week by hand:
 //   curl -H "Authorization: Bearer $CRON_SECRET" "https://victoriainkind.ca/api/weekly-summary?week=2026-11-30"
 // (week = the Monday it starts, Victoria time; add &dry=1 to see the summary without sending it).
@@ -29,6 +29,10 @@ export async function GET(req) {
   const top = await sql`SELECT query, count(*)::int AS n FROM searches
     WHERE (at AT TIME ZONE ${TZ}) >= ${start}::date AND (at AT TIME ZONE ${TZ}) < ${start}::date + 7
     GROUP BY query ORDER BY n DESC, query LIMIT 25`;
+  // Every search of the week with its count: a second, permanent copy of what people looked for, kept in Airtable.
+  const all = await sql`SELECT query, count(*)::int AS n, max(results)::int AS found FROM searches
+    WHERE (at AT TIME ZONE ${TZ}) >= ${start}::date AND (at AT TIME ZONE ${TZ}) < ${start}::date + 7
+    GROUP BY query ORDER BY n DESC, query`;
   // Searches that found nothing; skip 1-2 letter fragments typed on the way to a word.
   const none = await sql`SELECT query, count(*)::int AS n FROM searches
     WHERE results = 0 AND length(query) > 2
@@ -50,6 +54,7 @@ export async function GET(req) {
     noResults: tot.none,
     clicks: clicks.reduce((s, c) => s + c.n, 0),
     topSearches: top.map((r) => `${r.query} (${r.n})`).join("\n"),
+    allSearches: all.map((r) => `${r.query} (${r.n}${r.found ? "" : ", no results"})`).join("\n").slice(0, 95000),
     noResultSearches: none.map((r) => `${r.query} (${r.n})`).join("\n"),
     clicksByCharity: clicks.map((c) => `${name(c.org_id)}: ${c.n} (${parts(c)})`).join("\n"),
     charityIds: clicks.map((c) => c.org_id).join(","),
