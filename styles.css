@@ -262,14 +262,11 @@ section.oloc,section.owish{padding-block:0}#page{padding-bottom:36px}
 /* Home page: "Run a charity?" pill that opens to the charity forms */
 @property --fcang{syntax:"<angle>";inherits:false;initial-value:0deg}
 header{position:relative}
-/* Home page: quiet "Buy me a coffee" link under the search box, to the Buy Me a Coffee page */
-.support{margin:10px 0 0;text-align:right;font:600 16px system-ui,sans-serif}
-.support a{color:var(--mute);text-decoration:underline;text-underline-offset:3px}
-.support a:hover,.support a:focus-visible{color:var(--brand)}
-/* Wide screens: the same link as a small warm card that stays in the bottom-left corner, in the empty margin beside
-   the results. A different shape and colour from the site's many pills, tilted slightly like a sticker, and see-through like frosted glass. Narrower screens
-   keep the quiet text link under the search box instead, so nothing floats over the results. */
-.sup-pill{--sup-bg:rgb(255 246 230/.72);--sup-line:#e6c992;--sup-tile:#f4ddb0;--sup-ink:#4a2f12;position:fixed;z-index:40;left:22px;bottom:22px;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px;border-radius:14px;background:var(--sup-bg);border:2px solid var(--sup-line);color:var(--sup-ink);text-decoration:none;-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:0 8px 22px rgb(74 47 18/.16);transform:rotate(-2deg);transition:transform .2s ease,box-shadow .2s ease}
+/* "Buy me a coffee" card, on the All Charities, charity and About pages only (not the home page): a small warm card,
+   a different shape and colour from the site's many pills, tilted slightly like a sticker and see-through like frosted
+   glass. Wide screens: it stays in the bottom-left corner, in the empty margin beside the content. Narrower screens:
+   it sits at the end of the page, above the footer, so nothing floats over the content. */
+.sup-pill{--sup-bg:rgb(255 246 230/.72);--sup-line:#e6c992;--sup-tile:#f4ddb0;--sup-ink:#4a2f12;display:flex;width:max-content;max-width:calc(100% - 40px);margin:8px auto 32px;align-items:center;gap:12px;padding:10px 16px 10px 10px;border-radius:14px;background:var(--sup-bg);border:2px solid var(--sup-line);color:var(--sup-ink);text-decoration:none;-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:0 8px 22px rgb(74 47 18/.16);transform:rotate(-2deg);transition:transform .2s ease,box-shadow .2s ease}
 .sup-pill:hover,.sup-pill:focus-visible{transform:rotate(0) translateY(-2px);box-shadow:0 12px 28px rgb(74 47 18/.22)}
 .sup-cup{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--sup-tile);font-size:22px;line-height:1}
 .sup-txt{display:flex;flex-direction:column;line-height:1.2}
@@ -277,8 +274,7 @@ header{position:relative}
 .sup-txt b{font:800 17px system-ui,sans-serif}
 @media(prefers-color-scheme:dark){.sup-pill{--sup-bg:rgb(43 33 22/.72);--sup-line:#6b5130;--sup-tile:#3d2e1c;--sup-ink:#f6e3c4}}
 html.mapopen .sup-pill{display:none}
-@media (min-width:1380px){.support{display:none}}
-@media (max-width:1379px){.sup-pill{display:none}}
+@media (min-width:1380px){.sup-pill{position:fixed;z-index:40;left:22px;bottom:22px;margin:0}}
 @media (prefers-reduced-motion:reduce){.sup-pill{transition:none}}
 .fc{position:relative;max-width:900px;margin:-18px auto 26px;padding:0 max(20px,env(safe-area-inset-left,0px));z-index:5}
 .fc-pill{text-decoration:none;position:relative;display:inline-flex;align-items:center;gap:10px;padding:10px 18px 10px 14px;border-radius:999px;font:700 16px system-ui,sans-serif;color:var(--ink);background:var(--card);border:2px solid transparent;
