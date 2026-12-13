@@ -12,7 +12,7 @@ export async function GET(req) {
   const d = db();
   if (!d) return json({ error: "DATABASE_URL is not set" }, 500);
   await d.ready;
-  const hours = Math.max(1, Math.min(24 * 92, parseInt(new URL(req.url).searchParams.get("hours"), 10) || 48));
+  const hours = Math.max(1, Math.min(24 * 3660, parseInt(new URL(req.url).searchParams.get("hours"), 10) || 48));
   const sql = d.sql;
   const [tot] = await sql`SELECT count(*)::int AS total_searches, count(DISTINCT query)::int AS distinct_searches,
       count(*) FILTER (WHERE results = 0)::int AS no_results
