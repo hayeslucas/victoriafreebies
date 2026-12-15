@@ -272,9 +272,48 @@ function logSearch(q,rows){
 }
 var WISH_ARRIVAL=false;
 var REDUCED=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,lastKey="",lastShown=0;
+/* "Did you mean": when a search finds nothing at all, try fixing typos ("coucch" -> couch, "sodfa" -> sofa).
+   Each unknown word of 5+ letters is swapped for the closest word in the listings: 1 letter off (2 for words of
+   8+ letters, like "mstterss"), keeping the first letter unless the word is 8+ letters ("mintendo"). Short words
+   are left alone ("furn" isn't "fern", "wint" isn't WIN), and so are phrases COMP already knows ("moving boxes").
+   Ties go to the more common word. Only used if the fixed search finds something, and the page says what it searched instead. */
+var VOCAB=null,VOCABN=-1;
+function vocab(){
+  if(VOCABN===LIST.length)return VOCAB;
+  var v={};function add(t){words(comp(t)).forEach(function(w){if(w.length>2)v[w]=(v[w]||0)+1})}
+  LIST.forEach(function(x){add(x.title+" "+x.items+" "+x.kw+" "+x.category)});
+  add(SYN.map(function(g){return g.join(" ")}).join(" "));add(Object.keys(KINDOF).join(" "));add(Object.keys(CATOF).map(function(k){return CATOF[k]}).join(" "));
+  VOCAB=v;VOCABN=LIST.length;return v;
+}
+function dist(a,b,max){ // letters to add, drop, change or swap to turn a into b (stops early past max)
+  if(Math.abs(a.length-b.length)>max)return max+1;
+  var d=[],i,j;for(i=0;i<=a.length;i++){d[i]=[i];for(j=1;j<=b.length;j++)d[i][j]=i?0:j}
+  for(i=1;i<=a.length;i++){var low=max+1;for(j=1;j<=b.length;j++){var c=a[i-1]===b[j-1]?0:1;
+    d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);
+    if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);
+    low=Math.min(low,d[i][j])}if(low>max)return max+1}
+  return d[a.length][b.length];
+}
+function didYouMean(q){
+  var v=vocab(),changed=false;
+  if(comp(q)!==String(q).toLowerCase())return null;
+  var out=String(q).toLowerCase().replace(/[a-z]+/g,function(raw){
+    var w=words(raw)[0];
+    if(raw.length<5||!w||v[w]||STOP.indexOf(w)>-1)return raw;
+    var long=raw.length>=8,max=long?2:1,best=null,bd=max+1;
+    Object.keys(v).forEach(function(c){
+      if(!long&&c[0]!==w[0])return;
+      var d=dist(w,c,max);if(d>max)return;
+      if(d<bd||(d===bd&&((c[0]===w[0])-(best[0]===w[0])||v[c]-v[best])>0)){best=c;bd=d}
+    });
+    if(!best)return raw;changed=true;return best;
+  });
+  return changed?out:null;
+}
 function render(){
   if(!READY){$("out").innerHTML='<div class="empty"><p>Loading what local charities need…</p></div>';$("morewrap").hidden=true;return}
-  var q=st.q,cat=st.cat,dropOnly=$("droponly").checked,wishOnly=$("wishonly").checked;
+  var q=st.q,cat=st.cat,dropOnly=$("droponly").checked,wishOnly=$("wishonly").checked,asked=q,fixed=null;
+  if(q&&!LIST.some(function(x){return scoreOf(x,q)>0})){fixed=didYouMean(q);if(fixed&&LIST.some(function(x){return scoreOf(x,fixed)>0}))q=fixed;else fixed=null}
   var rows=LIST.map(function(x){return {x:x,s:scoreOf(x,q)}}).filter(function(r){
     if(r.s<=0)return false;if(cat&&r.x.category!==cat)return false;if(dropOnly&&howTo(r.x)!=="drop")return false;if(wishOnly&&!r.x.wish)return false;return true});
   /* Order: anything that's a real match (including catch-alls like a thrift store's "Clothing" for "coat") comes
@@ -284,7 +323,7 @@ function render(){
   function tier(s){return s>=2?1:0}
   rows.sort(function(a,b){return (tier(b.s)-tier(a.s))||((howTo(b.x)==="drop")-(howTo(a.x)==="drop"))||((TITLE[b.x.id]?1:0)-(TITLE[a.x.id]?1:0))||(b.s-a.s)||a.x.title.localeCompare(b.x.title)});
   if(!q)rows=mixByCharity(rows);
-  logSearch(q,rows);
+  logSearch(asked,rows);
   var none=q&&!rows.length,h="";
   /* Matches exist, but a category button or the Wish List box is hiding them: say which, with a one-tap way out. */
   if(none&&(cat||wishOnly)){
@@ -319,6 +358,7 @@ function render(){
     rows=mixByCharity(rows);
     h='<div class="empty"><p><b>Sorry, no charity is asking for “'+esc(q)+'” at the moment.</b></p><p>Here are some things local charities need right now.</p>'+(/car ?seat|crib|stroller|mattress|box ?spring|playpen|high ?chair/i.test(q)?'<p class="meta">Most charities can’t take used car seats, cribs, strollers or mattresses, for safety and hygiene reasons.</p>':'')+'<p class="meta">Know a charity that takes this? <a href="/charities#form">Tell us</a> and we’ll add it.</p></div>';
   }
+  if(fixed)h='<p class="dym">Showing results for <b>“'+esc(fixed)+'”</b>. You searched “'+esc(asked)+'”.</p>';
   $("rt").textContent=q?(none?"Nothing for “"+q+"” right now":rows.length+" match"+(rows.length>1?"es":"")+" for “"+q+"”"+(cat?" in "+cat:"")):(wishOnly?"Wish List":"What charities need right now");
   $("wishintro").hidden=!wishOnly;
   tiles(none?[]:rows.map(function(r){return r.x}),q); // the map and charities boxes show every match, not just the cards on screen
