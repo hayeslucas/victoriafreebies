@@ -262,7 +262,11 @@ section.oloc,section.owish{padding-block:0}#page{padding-bottom:36px}
 /* Home page: "Run a charity?" pill that opens to the charity forms */
 @property --fcang{syntax:"<angle>";inherits:false;initial-value:0deg}
 header{position:relative}
-/* "Buy me a coffee" card, on the home, All Charities, charity and About pages: a small warm card,
+/* Home page only: a small, quiet "Buy me a coffee" message under the search box instead of the card */
+.support{margin:10px 0 0;text-align:right;font:600 15px system-ui,sans-serif}
+.support a{color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+.support a:hover,.support a:focus-visible{color:var(--brand)}
+/* "Buy me a coffee" card, on the All Charities, charity and About pages: a small warm card,
    a different shape and colour from the site's many pills, tilted slightly like a sticker and see-through like frosted
    glass. Wide screens: it stays in the bottom-left corner, in the empty margin beside the content. Narrower screens:
    it sits at the end of the page, above the footer, so nothing floats over the content. */
