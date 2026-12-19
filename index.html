@@ -320,9 +320,13 @@ function render(){
   /* Order: anything that's a real match (including catch-alls like a thrift store's "Clothing" for "coat") comes
      before weak ones. Among real matches, a listing whose title names the item ("Couches" for "couch") comes first,
      even if it asks you to call or email: it's a specific request. Then places you can drop off without calling
-     first, then the rest; within each, the best match, then A to Z. */
+     first, then the rest; within each, the best match, then A to Z. A drop-off place always stays in the top 3 (below). */
   function tier(s){return s>=2?1:0}
   rows.sort(function(a,b){return (tier(b.s)-tier(a.s))||((TITLE[b.x.id]?1:0)-(TITLE[a.x.id]?1:0))||((howTo(b.x)==="drop")-(howTo(a.x)==="drop"))||(b.s-a.s)||a.x.title.localeCompare(b.x.title)});
+  /* Named listings first can push every walk-in place down ("couch": two email-first "Couches" listings). Keep at
+     least one place you can drop off without calling first in the top 3. */
+  if(q&&rows.length>3&&!rows.slice(0,3).some(function(r){return howTo(r.x)==="drop"}))
+    for(var di=3;di<rows.length;di++)if(tier(rows[di].s)&&howTo(rows[di].x)==="drop"){rows.splice(2,0,rows.splice(di,1)[0]);break}
   if(!q)rows=mixByCharity(rows);
   logSearch(asked,rows);
   var none=q&&!rows.length,h="";
