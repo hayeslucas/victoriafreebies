@@ -425,3 +425,10 @@ html.mapopen .ad{display:none}
 html{scroll-behavior:smooth}#how{scroll-margin-top:80px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .check .hint{display:block;font-weight:400;color:var(--mute);font-size:.78em;line-height:1.2}
+/* A charity whose name was searched: a link to its page above the results, in the brand colour so it doesn't read as a listing. */
+.orgjump{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 16px;padding:16px 20px;border-radius:16px;background:var(--brand);color:var(--brand-ink);text-decoration:none}
+.orgjump .k{font:700 13px system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.orgjump b{font:700 21px system-ui,sans-serif;flex:1 1 auto}
+.orgjump small{font:400 16px system-ui,sans-serif;opacity:.85}
+.orgjump .n{font:600 17px system-ui,sans-serif;white-space:nowrap}
+.orgjump:hover .n,.orgjump:focus-visible .n{text-decoration:underline}
