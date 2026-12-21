@@ -311,6 +311,29 @@ function didYouMean(q){
   });
   return changed?out:null;
 }
+/* Searching a charity's name ("our place", "the mustard seed") puts a link to its page above the results, with how
+   many things it's asking for. Only the charity's full name or its short name, typed as is, counts (case, punctuation,
+   "the" and "centre"/"center" aside), plus the name without "Victoria" or "Society" when two or more words are left,
+   so these never show up for an ordinary item search. */
+function nameKey(s){return String(s||"").toLowerCase().replace(/\([^)]*\)/g," ").replace(/&/g," and ").replace(/['\u2019]/g,"").replace(/\u00d7/g,"x").replace(/\bcenter\b/g,"centre").replace(/[^a-z0-9]+/g," ").trim()}
+function nameKeys(o){
+  var out={};
+  [o.name,o.short].forEach(function(n){
+    var k=nameKey(n);if(k.length<4)return;out[k]=1;
+    var t=k.replace(/^the /,"");if(t.length>=4)out[t]=1;
+    var c=t.replace(/^(greater )?victoria /,"").replace(/ (society|association|inc)$/,"");
+    if(c.split(" ").length>1)out[c]=1;
+  });
+  return out;
+}
+function orgJump(q){
+  var k=nameKey(q).replace(/^the /,""),orgs=D.orgs||{};if(k.length<4)return "";
+  var ids=Object.keys(orgs).filter(function(id){return nameKeys(orgs[id])[k]});
+  return ids.slice(0,3).map(function(id){
+    var o=orgs[id],top=VF.topId(id,orgs),n=top===id?(COUNT[id]||0):LIST.filter(function(x){return x.org===id}).map(function(x){return base(x.id)}).filter(function(v,i,a){return a.indexOf(v)===i}).length;
+    return '<a class="orgjump" href="'+esc(VF.orgUrl(id,orgs))+'"><span class="k">Charity</span><b>'+esc(VF.short(o))+(o.parent?' <small>· '+esc(o.parentShort||o.parent)+'</small>':'')+'</b><span class="n">'+(n?n+' current need'+(n>1?'s':''):'See their page')+' <span aria-hidden="true">→</span></span></a>';
+  }).join("");
+}
 function render(){
   if(!READY){$("out").innerHTML='<div class="empty"><p>Loading what local charities need…</p></div>';$("morewrap").hidden=true;return}
   var q=st.q,cat=st.cat,dropOnly=$("droponly").checked,wishOnly=$("wishonly").checked,asked=q,fixed=null;
@@ -329,7 +352,9 @@ function render(){
     for(var di=3;di<rows.length;di++)if(tier(rows[di].s)&&howTo(rows[di].x)==="drop"){rows.splice(2,0,rows.splice(di,1)[0]);break}
   if(!q)rows=mixByCharity(rows);
   logSearch(asked,rows);
-  var none=q&&!rows.length,h="";
+  var none=q&&!rows.length,h="",jump=q?orgJump(asked):"";
+  /* A charity's name with no item matches: just the link to the charity, not "sorry, nothing". */
+  if(none&&jump){$("rt").textContent="“"+q+"”";$("out").innerHTML=jump;$("morewrap").hidden=true;tiles([],q);return}
   /* Matches exist, but a category button or the Wish List box is hiding them: say which, with a one-tap way out. */
   if(none&&(cat||wishOnly)){
     var hidden=LIST.filter(function(x){return scoreOf(x,q)>0&&(!dropOnly||howTo(x)==="drop")});
@@ -363,7 +388,8 @@ function render(){
     rows=mixByCharity(rows);
     h='<div class="empty"><p><b>Sorry, no charity is asking for “'+esc(q)+'” at the moment.</b></p><p>Here are some things local charities need right now.</p>'+(/car ?seat|crib|stroller|mattress|box ?spring|playpen|high ?chair/i.test(q)?'<p class="meta">Most charities can’t take used car seats, cribs, strollers or mattresses, for safety and hygiene reasons.</p>':'')+'<p class="meta">Know a charity that takes this? <a href="/charities#form">Tell us</a> and we’ll add it.</p></div>';
   }
-  if(fixed)h='<p class="dym">Showing results for <b>“'+esc(fixed)+'”</b>. You searched “'+esc(asked)+'”.</p>';
+  if(fixed)h+='<p class="dym">Showing results for <b>“'+esc(fixed)+'”</b>. You searched “'+esc(asked)+'”.</p>';
+  h=jump+h;
   $("rt").textContent=q?(none?"Nothing for “"+q+"” right now":rows.length+" match"+(rows.length>1?"es":"")+" for “"+q+"”"+(cat?" in "+cat:"")):(wishOnly?"Wish List":"What charities need right now");
   $("wishintro").hidden=!wishOnly;
   tiles(none?[]:rows.map(function(r){return r.x}),q); // the map and charities boxes show every match, not just the cards on screen
