@@ -36,7 +36,7 @@ Static site on Vercel; listings come from Airtable. The owner is Lucas. This rep
 Airtable is the source of truth for charities, listings and outreach status. The token lives in Vercel env vars, not here.
 
 - **Organizations** tbl5P54dhVqE7yqZM: name fld2jjf0sa3qU5NFc, short name fld2Ze8WffnRgRx9f, phone fldUUNdANQuiEhaRU, public email fldNd2FXnHvq8x4Ev, address fldERugbFTWakgFLU, hours fldn9qsoJgjE793Jn, website fld8kMmJu0Y9s4RZm, drop-off instructions fldDYgz4NJJM44ziv (shown publicly on every listing), private notes fldkKxQ7Zyi2ooZOb, donate link fldHUMhogSdDRKrcP, contact email fldfpl1Pfa9tAGpbM, contact name fldq47Z3ax3wxNxjx.
-  - **Listed email** fld89IqWKjhRFt3Z3: Not sent yet / Send now / Sent / Contact another way / Skip. "You're listed" emails are sent by hand from the VF · Outreach chat to Send to (fldIk2847vrUulxc7) with the Page link (fldgbA53WQf2s2aGC); set Sent after sending. Don't use "Send now": its automation is off because Airtable's email step can't reach non-collaborators. When adding a new charity, set Not sent yet. Branches that share a parent page get Skip.
+  - **"You're listed" email**: after each new charity is listed, draft one in Lucas's Gmail to the charity's contact email; Lucas sends it from info@victoriainkind.ca. No tracking: the Listed email field (fld89IqWKjhRFt3Z3) is no longer used, so don't set it.
     - Template (subject "Your listing is live on Victoria In Kind"). No poster any more. Lucas adds his own signature, so end at "Thank you,":
       > Hello,
       >
@@ -60,7 +60,7 @@ Airtable is the source of truth for charities, listings and outreach status. The
 - Automations:
   - Log weekly summary (wflMZUD1y6ujUKCNq): webhook from `api/weekly-summary.js` (AIRTABLE_SUMMARY_HOOK) → row in Weekly Summary.
   - Log a search (wfloZ7CxWd6e0cmrj) and Log a click (wflRmpVcApbTauZhE): retired (logs go to Postgres); turn off.
-  - Charity listed (wflbIEw9O5KzaPLzZ): OFF. Airtable's Send email step fails for non-collaborator recipients, so these emails go out by hand from VF · Outreach.
+  - Charity listed (wflbIEw9O5KzaPLzZ): OFF and no longer needed (Airtable can't email non-collaborators; "you're listed" emails are drafted by hand).
   - Email me: new donation request (wflCZvYJsOsQicfhM): new Submission Intake row → email to hello@.
   - Approved submission (wflTuWZH67KPxKsDt): Submission Intake approved → finds/creates the charity and a live listing.
   - Email me: listing update submitted (wfltHno2ZbS9MoyWG): new Updates row → email to hello@.
