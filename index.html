@@ -326,10 +326,13 @@ function nameKeys(o){
   });
   return out;
 }
-function orgJump(q){
-  var k=nameKey(q).replace(/^the /,""),orgs=D.orgs||{};if(k.length<4)return "";
-  var ids=Object.keys(orgs).filter(function(id){return nameKeys(orgs[id])[k]});
-  return ids.slice(0,3).map(function(id){
+function nameMatch(q){
+  var k=nameKey(q).replace(/^the /,""),orgs=D.orgs||{};if(!q||k.length<4)return [];
+  return Object.keys(orgs).filter(function(id){return nameKeys(orgs[id])[k]}).slice(0,3);
+}
+function orgJump(ids){
+  var orgs=D.orgs||{};
+  return ids.map(function(id){
     var o=orgs[id],top=VF.topId(id,orgs),n=top===id?(COUNT[id]||0):LIST.filter(function(x){return x.org===id}).map(function(x){return base(x.id)}).filter(function(v,i,a){return a.indexOf(v)===i}).length;
     return '<a class="orgjump" href="'+esc(VF.orgUrl(id,orgs))+'"><span class="k">Charity</span><b>'+esc(VF.short(o))+(o.parent?' <small>· '+esc(o.parentShort||o.parent)+'</small>':'')+'</b><span class="n">'+(n?n+' current need'+(n>1?'s':''):'See their page')+' <span aria-hidden="true">→</span></span></a>';
   }).join("");
@@ -337,8 +340,10 @@ function orgJump(q){
 function render(){
   if(!READY){$("out").innerHTML='<div class="empty"><p>Loading what local charities need…</p></div>';$("morewrap").hidden=true;return}
   var q=st.q,cat=st.cat,dropOnly=$("droponly").checked,wishOnly=$("wishonly").checked,asked=q,fixed=null;
-  if(q&&!LIST.some(function(x){return scoreOf(x,q)>0})){fixed=didYouMean(q);if(fixed&&LIST.some(function(x){return scoreOf(x,fixed)>0}))q=fixed;else fixed=null}
-  var rows=LIST.map(function(x){return {x:x,s:scoreOf(x,q)}}).filter(function(r){
+  /* A charity's name: show that charity's own listings (a parent's include its sites'), not word matches elsewhere. */
+  var named=nameMatch(q),orgs0=D.orgs||{};
+  if(q&&!named.length&&!LIST.some(function(x){return scoreOf(x,q)>0})){fixed=didYouMean(q);if(fixed&&LIST.some(function(x){return scoreOf(x,fixed)>0}))q=fixed;else fixed=null}
+  var rows=LIST.map(function(x){return {x:x,s:named.length?(named.indexOf(x.org)>-1||named.indexOf(VF.topId(x.org,orgs0))>-1?5:0):scoreOf(x,q)}}).filter(function(r){
     if(r.s<=0)return false;if(cat&&r.x.category!==cat)return false;if(dropOnly&&howTo(r.x)!=="drop")return false;if(wishOnly&&!r.x.wish)return false;return true});
   /* Order: anything that's a real match (including catch-alls like a thrift store's "Clothing" for "coat") comes
      before weak ones. Among real matches, a listing whose title names the item ("Couches" for "couch") comes first,
@@ -352,7 +357,7 @@ function render(){
     for(var di=3;di<rows.length;di++)if(tier(rows[di].s)&&howTo(rows[di].x)==="drop"){rows.splice(2,0,rows.splice(di,1)[0]);break}
   if(!q)rows=mixByCharity(rows);
   logSearch(asked,rows);
-  var none=q&&!rows.length,h="",jump=q?orgJump(asked):"";
+  var none=q&&!rows.length,h="",jump=orgJump(named);
   /* A charity's name with no item matches: just the link to the charity, not "sorry, nothing". */
   if(none&&jump){$("rt").textContent="“"+q+"”";$("out").innerHTML=jump;$("morewrap").hidden=true;tiles([],q);return}
   /* Matches exist, but a category button or the Wish List box is hiding them: say which, with a one-tap way out. */
