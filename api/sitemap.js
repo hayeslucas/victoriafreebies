@@ -6,7 +6,7 @@ import { ITEMS } from "./_items.js";
 import { matchItem } from "./itempage.js";
 
 export async function GET() {
-  const pages = ["/", "/wish-list", "/org", "/about", "/charities", "/post"];
+  const pages = ["/", "/wish-list", "/org", "/about", "/charities", "/post", "/terms", "/privacy"];
   try {
     if (process.env.AIRTABLE_TOKEN) {
       const data = await buildData();
