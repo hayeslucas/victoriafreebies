@@ -78,7 +78,7 @@ export async function GET(req) {
     visitors: pv.visitors,
     pageviews: pv.views,
     topReferrers: refs.map((r) => `${r.ref || "Direct"} ${k(r.n)}`).join("\n"),
-    ...(campaign ? { campaignItems: campaign.total, campaignUsed: campaign.used } : {}),
+    ...(campaign ? { campaignItems: campaign.total, campaignUsed: campaign.used, campaignLbs: campaign.lbs, campaignHeld: campaign.held } : {}),
   };
   if (url.searchParams.get("dry")) return json(summary);
   const hook = process.env.AIRTABLE_SUMMARY_HOOK;

@@ -137,7 +137,7 @@
     var org = box && (box.getAttribute("data-org") || box.id.replace(/^site-/, ""));
     if (!org || !/^rec[A-Za-z0-9]{14}$/.test(org) || CLICKED[org + kind]) return;
     CLICKED[org + kind] = 1;
-    if (window.PIO) window.PIO.prompt(org); // Pass It On January: "Passing this on? Add it to Victoria's goal"
+    if (window.PIO) window.PIO.prompt(org); // Kind January: "Giving this away? Count it toward Victoria's goal"
 
     var where = a.closest(".mp") ? "Map" : PAGE;
     var body = JSON.stringify({ org: org, action: kind, where: where });
