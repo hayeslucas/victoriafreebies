@@ -27,6 +27,7 @@
 <div><label class="check"><input type="checkbox" id="wishonly"> Wish List <span class="new">NEW</span></label></div>
 </div>
 </div>
+<section class="pio" id="pio" hidden aria-live="polite"></section>
 <p class="support"><a href="https://buymeacoffee.com/victoriainkind" target="_blank" rel="noopener">Like this site? Buy me a coffee<span aria-hidden="true"> ☕</span><span class="sr"> (opens in a new tab)</span></a></p>
 </div>
 <aside class="ad" id="feat" hidden aria-label="Featured"></aside>
@@ -74,6 +75,7 @@
 <footer><div class="wrap">Victoria In Kind is a community project. Spot something out of date? Email <a href="mailto:hello@victoriainkind.ca">hello@victoriainkind.ca</a>. · <a href="/charities">For charities</a> · <a href="/about">About</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></div></footer>
 
 <script src="/cards.js"></script>
+<script src="/pio.js"></script>
 <script src="/map.js"></script>
 <script>
 (function(){
@@ -214,7 +216,7 @@ function card(x){
    +(x.case?'<p class="why">♥ '+esc(x.case)+'</p>':'')
    +spot(x)
    +'<p class="cardfoot">'+(more>0?'<a class="also" href="'+esc(url)+'">'+esc(topName)+' has '+more+' other need'+(more>1?'s':'')+' <span aria-hidden="true">→</span></a>':'<a class="also" href="'+esc(url)+'">More about '+esc(topName)+' <span aria-hidden="true">→</span></a>')
-   +'<span class="sharewrap"><button type="button" class="sharebtn" data-share="'+esc(x.id)+'" aria-haspopup="menu" aria-expanded="false">'+VF.SHARE_ICON+'Share</button></span></p>'
+   +'<span class="sharewrap"><a class="piobtn" href="'+esc(window.PIO?PIO.href(x.org):'/pass-it-on')+'">I passed it on! 💚</a><button type="button" class="sharebtn" data-share="'+esc(x.id)+'" aria-haspopup="menu" aria-expanded="false">'+VF.SHARE_ICON+'Share</button></span></p>'
    +'</article>';
 }
 var st={q:"",shown:12,cat:""};
