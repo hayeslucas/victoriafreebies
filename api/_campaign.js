@@ -5,7 +5,7 @@ export const CAMPAIGN = {
   on: true,
   name: "Pass It On January",
   goal: 300, // raise it here when it's reached; the bar and the celebration message follow
-  start: "2027-01-01", // donations reported on these dates (Victoria time) count, inclusive
+  start: "2026-12-31", // donations reported on these dates (Victoria time) count, inclusive. Started a day early (Dec 31) so Lucas could see it working; untick Counted on test rows.
   end: "2027-01-31",
   // After the end date the bar says "Victoria passed on [X] items this January, thank you!" until on is set to false.
   form: "https://airtable.com/appgw8rdpxxxGmWG3/pagIe6WWt7R0TUpwq/form",
