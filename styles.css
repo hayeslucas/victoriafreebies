@@ -454,6 +454,33 @@ html.pio-live .piobtn{display:inline-flex}
 .pio-x{background:none;border:0;color:var(--mute);font:700 22px system-ui,sans-serif;padding:2px 8px}
 @keyframes piorise{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
 @media (prefers-reduced-motion:reduce){.pio-fill{transition:none}.piotoast{animation:none}}
+/* January goal, New Year's resolution look: a warm cream card with a gold stripe, a faint scatter of confetti,
+   a "2027" sticker, a gold-to-teal bar and milestone marks at a third, two thirds and the goal. */
+.pio{--res-paper:#fffaf0;--res-gold:#e3b341;--res-line:#ead7a8;--res-ink:#5a3d0e;position:relative;overflow:hidden;
+  border:2px solid var(--res-line);border-top:6px solid var(--res-gold);border-radius:18px;padding:20px 22px 18px;
+  background:
+    radial-gradient(circle at 10px 46%,#e3b34166 0 3px,transparent 4px),
+    radial-gradient(circle at 9px 88%,#0b5d5733 0 2.5px,transparent 3.5px),
+    radial-gradient(circle at calc(100% - 10px) 52%,#e0785a55 0 3px,transparent 4px),
+    radial-gradient(circle at calc(100% - 12px) 86%,#e3b34166 0 3px,transparent 4px),
+    radial-gradient(circle at 38% calc(100% - 7px),#0b5d572e 0 2.5px,transparent 3.5px),
+    radial-gradient(circle at 71% calc(100% - 8px),#e0785a44 0 2.5px,transparent 3.5px),
+    var(--res-paper);
+  box-shadow:0 10px 28px rgb(90 61 14/.08)}
+.pio::after{content:"2027";position:absolute;top:12px;right:14px;padding:4px 10px;border-radius:8px;background:var(--res-gold);color:#3d2a08;
+  font:800 15px/1.2 system-ui,sans-serif;letter-spacing:.04em;transform:rotate(6deg);box-shadow:0 3px 8px rgb(90 61 14/.18)}
+.pio .pio-k{padding-right:72px}
+.pio .pio-jar{border-color:var(--res-gold);background:repeating-linear-gradient(-45deg,#fbf1d9 0 10px,#fffaf0 10px 20px);overflow:visible;margin-bottom:6px}
+.pio .pio-fill{background:linear-gradient(90deg,var(--res-gold),#6cbf84 55%,var(--brand))}
+.pio-tick{position:absolute;top:-2px;bottom:-2px;width:2px;margin-left:-1px;background:var(--res-gold);opacity:.7}
+.pio-miles{position:relative;height:20px;margin:0 0 10px;font:700 13px system-ui,sans-serif;color:var(--mute)}
+.pio-miles span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.pio-miles span:last-child{transform:translateX(-100%)}
+.pio-miles span.hit{color:var(--res-ink)}
+.pio-miles span.hit::before{content:"★ ";color:var(--res-gold)}
+@media(prefers-color-scheme:dark){.pio{--res-paper:#231c10;--res-line:#5c4a24;--res-ink:#f3d58c;
+  background:radial-gradient(circle at 10px 46%,#e3b34155 0 3px,transparent 4px),radial-gradient(circle at calc(100% - 10px) 52%,#e0785a44 0 3px,transparent 4px),radial-gradient(circle at 71% calc(100% - 8px),#e3b34144 0 2.5px,transparent 3.5px),var(--res-paper)}
+  .pio .pio-jar{background:repeating-linear-gradient(-45deg,#2c2414 0 10px,#231c10 10px 20px)}}
 /* "I passed it on!" page (i-passed-it-on.html + give.js) */
 .give{padding-bottom:32px}.give .pio{margin-top:22px}.give .pio-act{display:none}
 .giveform{display:grid;gap:22px;font-family:system-ui,sans-serif}

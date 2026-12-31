@@ -17,7 +17,13 @@
       : "Every used item given is one less thing in the landfill.") + "</p>";
     // The percent sits inside the fill once it's wide enough to hold it.
     var jar = '<div class="pio-jar" role="progressbar" aria-valuemin="0" aria-valuemax="' + goal + '" aria-valuenow="' + Math.min(total, goal) + '" aria-label="' + esc(n(total) + " of " + n(goal) + " items") + '">' +
-      '<div class="pio-fill" style="width:' + Math.max(pct, total ? 3 : 0) + '%">' + (pct >= 12 ? '<span class="pio-pct">' + pct + "%</span>" : "") + "</div></div>";
+      '<div class="pio-fill" style="width:' + Math.max(pct, total ? 3 : 0) + '%">' + (pct >= 12 ? '<span class="pio-pct">' + pct + "%</span>" : "") + "</div>" +
+      '<span class="pio-tick" style="left:33.333%"></span><span class="pio-tick" style="left:66.667%"></span></div>' +
+      // Milestones at a third, two thirds and the goal (100, 200, 300 for a 300-item goal); passed ones turn gold.
+      '<div class="pio-miles" aria-hidden="true">' + [1, 2, 3].map(function (k) {
+        var m = Math.round((goal * k) / 3);
+        return '<span style="left:' + ((k * 100) / 3).toFixed(3) + '%"' + (total >= m ? ' class="hit"' : "") + ">" + n(m) + "</span>";
+      }).join("") + "</div>";
     var h = '<p class="pio-k">' + esc(d.name) + (d.tagline ? '<span class="pio-tag"> · ' + esc(d.tagline) + "</span>" : "") + "</p>";
     if (d.status === "done") {
       h += '<p class="pio-big">Victoria gave <b>' + n(total) + "</b> items this January, thank you! 💚</p>" + jar + used;
