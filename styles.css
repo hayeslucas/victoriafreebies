@@ -432,7 +432,7 @@ html{scroll-behavior:smooth}#how{scroll-margin-top:80px}
 .orgjump small{font:400 16px system-ui,sans-serif;opacity:.85}
 .orgjump .n{font:600 17px system-ui,sans-serif;white-space:nowrap}
 .orgjump:hover .n,.orgjump:focus-visible .n{text-decoration:underline}
-/* Pass It On January (pio.js): buttons only show while the campaign is live. */
+/* Kind January (pio.js): buttons only show while the campaign is live. */
 .piobtn{display:none;align-items:center;gap:6px;padding:5px 13px;font:700 15px system-ui,sans-serif;border-radius:999px;background:var(--accbg);color:var(--ink);border:2px solid var(--brand);text-decoration:none;white-space:nowrap}
 .piobtn:hover{background:var(--brand);color:var(--brand-ink)}
 html.pio-live .piobtn{display:inline-flex}
@@ -442,9 +442,10 @@ html.pio-live .piobtn{display:inline-flex}
 .pio-k{font:700 14px system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--brand);margin:0 0 4px}
 .pio-big{font:600 22px/1.3 system-ui,sans-serif;margin:0 0 12px;text-wrap:balance}
 .pio-big b{font-size:30px;color:var(--brand)}
-.pio-jar{position:relative;height:26px;border:2px solid var(--brand);border-radius:999px;background:repeating-linear-gradient(-45deg,var(--soft) 0 10px,var(--bg) 10px 20px);margin:30px 0 12px}
-.pio-fill{position:absolute;inset:2px auto 2px 2px;max-width:calc(100% - 4px);border-radius:999px;background:linear-gradient(90deg,#6cbf84,var(--brand));transition:width 1.2s ease-out}
-.pio-sprout{position:absolute;top:-24px;transform:translateX(-50%);font-size:26px;line-height:1;transition:left 1.2s ease-out}
+.pio-jar{position:relative;height:28px;border:2px solid var(--brand);border-radius:999px;background:repeating-linear-gradient(-45deg,var(--soft) 0 10px,var(--bg) 10px 20px);margin:4px 0 12px;overflow:hidden}
+.pio-fill{position:absolute;inset:2px auto 2px 2px;display:flex;align-items:center;justify-content:flex-end;min-width:0;max-width:calc(100% - 4px);border-radius:999px;background:linear-gradient(90deg,#6cbf84,var(--brand));transition:width 1.2s ease-out}
+.pio-pct{padding:0 10px;font:800 14px/1 system-ui,sans-serif;color:var(--brand-ink);letter-spacing:.02em}
+.pio-tag{text-transform:none;letter-spacing:0;font-weight:600;color:var(--mute)}
 .pio-small{font:16px/1.45 system-ui,sans-serif;color:var(--mute);margin:0 0 12px}
 .pio-act{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0}
 .pio-how{font:15px/1.4 system-ui,sans-serif;color:var(--mute)}
@@ -452,4 +453,22 @@ html.pio-live .piobtn{display:inline-flex}
 .piotoast span{flex:1}.piotoast .piobtn{display:inline-flex}
 .pio-x{background:none;border:0;color:var(--mute);font:700 22px system-ui,sans-serif;padding:2px 8px}
 @keyframes piorise{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
-@media (prefers-reduced-motion:reduce){.pio-fill,.pio-sprout{transition:none}.piotoast{animation:none}}
+@media (prefers-reduced-motion:reduce){.pio-fill{transition:none}.piotoast{animation:none}}
+/* "I passed it on!" page (i-passed-it-on.html + give.js) */
+.give{padding-bottom:32px}.give .pio{margin-top:22px}.give .pio-act{display:none}
+.giveform{display:grid;gap:22px;font-family:system-ui,sans-serif}
+.giveform fieldset{border:0;margin:0;padding:0;min-width:0}
+.gf2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:22px}
+.giveform input[type=number],.giveform input[type=email]{width:100%;font:20px system-ui,sans-serif;padding:14px 16px;border:2px solid var(--ink);border-radius:12px;background:var(--card);color:var(--ink);min-width:0}
+.giveform .sublbl{font-size:17px;margin:12px 0 6px}
+.gkind{display:flex;flex-wrap:wrap;gap:10px}
+.gchip{margin:0;cursor:pointer}.gchip input{position:absolute;opacity:0;pointer-events:none}
+.gchip span{display:inline-block;padding:12px 18px;border:2px solid var(--line);border-radius:999px;background:var(--card);font:600 18px system-ui,sans-serif}
+.gchip input:checked+span{border-color:var(--brand);background:var(--accbg);color:var(--ink);box-shadow:inset 0 0 0 1px var(--brand)}
+.gchip input:focus-visible+span{outline:4px solid var(--focus);outline-offset:2px}
+.opt{font-weight:400;color:var(--mute)}
+.ghelp{font:16px/1.4 system-ui,sans-serif;color:var(--mute);margin:8px 0 0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.gerr{margin:0;padding:12px 14px;border-radius:12px;background:var(--reqbg);color:var(--req);font:600 17px system-ui,sans-serif}
+.giveform button{justify-self:start}
+.givedone h2{margin-bottom:8px}.gactions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0 0}
