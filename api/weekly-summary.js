@@ -54,7 +54,7 @@ export async function GET(req) {
     GROUP BY 1 ORDER BY n DESC, ref LIMIT 10`;
   const k = (n) => (n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, "") + "K" : String(n));
 
-  // Pass It On January (api/_campaign.js): the running total so far, for weeks that overlap the campaign.
+  // Kind January (api/_campaign.js): the running total so far, for weeks that overlap the campaign.
   let campaign = null;
   const [{ last }] = await sql`SELECT to_char(${start}::date + 6, 'YYYY-MM-DD') AS last`;
   if (CAMPAIGN.on && start <= CAMPAIGN.end && last >= CAMPAIGN.start) {

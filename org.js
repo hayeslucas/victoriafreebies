@@ -92,7 +92,7 @@
       (t.donate ? '<a class="bigbtn" href="' + esc(t.donate) + '" target="_blank" rel="noopener">Donate money <span aria-hidden="true">↗</span></a>' : "") +
       (t.website ? '<a class="bigbtn alt" href="' + esc(t.website) + '" target="_blank" rel="noopener">Website <span aria-hidden="true">↗</span></a>' : "") +
       '<span class="sharewrap"><button type="button" class="alt" id="sharepage" aria-haspopup="menu" aria-expanded="false">' + VF.SHARE_ICON + "Share this page</button></span>" +
-      '<a class="piobtn big" href="' + esc(window.PIO ? PIO.href(top) : "/pass-it-on") + '">I passed it on! 💚</a>'; // Pass It On January (pio.js): shows only while the campaign is live
+      '<a class="piobtn big" href="' + esc(window.PIO ? PIO.href(top) : "/i-passed-it-on") + '">I passed it on! 💚</a>'; // Kind January (pio.js): shows only while the campaign is live
 
     /* One section per site, with everything that site needs together, so a donor heading to one place
        sees it all in one spot. Sites with the most needs first; a charity with several sites gets a jump list.

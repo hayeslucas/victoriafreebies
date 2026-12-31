@@ -1,14 +1,14 @@
-// Pass It On January: the one place to change the campaign's name, goal, dates and form.
-// Everything else (the progress bar, the "I passed it on!" buttons, the redirect to the form, the weekly
-// summary) reads it from here. On: false hides the whole campaign from the site.
+// Kind January: the one place to change the campaign's name, tagline, goal and dates.
+// Everything else (the progress bar, the "I passed it on!" buttons and page, the weekly summary) reads it from here.
+// On: false hides the whole campaign from the site.
 export const CAMPAIGN = {
   on: true,
-  name: "Pass It On January",
+  name: "Kind January",
+  tagline: "Give it to someone who needs it.",
   goal: 300, // raise it here when it's reached; the bar and the celebration message follow
   start: "2026-12-31", // donations reported on these dates (Victoria time) count, inclusive. Started a day early (Dec 31) so Lucas could see it working; untick Counted on test rows.
   end: "2027-01-31",
-  // After the end date the bar says "Victoria passed on [X] items this January, thank you!" until on is set to false.
-  form: "https://airtable.com/appgw8rdpxxxGmWG3/pagIe6WWt7R0TUpwq/form",
+  // After the end date the bar says "Victoria gave [X] items this Kind January, thank you!" until on is set to false.
 };
 
 // Airtable "Campaign Donations" table, read by field ID so renaming a field won't break the site.
