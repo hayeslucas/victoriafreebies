@@ -263,8 +263,8 @@ section.oloc,section.owish{padding-block:0}#page{padding-bottom:36px}
 /* Home page: "Run a charity?" pill that opens to the charity forms */
 @property --fcang{syntax:"<angle>";inherits:false;initial-value:0deg}
 header{position:relative}
-/* Home page only: a small, quiet "Buy me a coffee" message under the search box instead of the card */
-.support{margin:10px 0 0;text-align:right;font:600 15px system-ui,sans-serif}
+/* Home page only: a small, quiet "Buy me a coffee" message at the bottom left, above the footer, instead of the card */
+.support{margin:0 0 18px;text-align:left;font:600 15px system-ui,sans-serif}
 .support a{color:var(--mute);text-decoration:underline;text-underline-offset:3px}
 .support a:hover,.support a:focus-visible{color:var(--brand)}
 /* "Buy me a coffee" card, on the All Charities, charity and About pages: a small warm card,
