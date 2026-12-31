@@ -8,6 +8,7 @@
 // (week = the Monday it starts, Victoria time; add &dry=1 to see the summary without sending it).
 import { db } from "./_db.js";
 import { buildData } from "./listings.js";
+import { CAMPAIGN, totals } from "./_campaign.js";
 
 const TZ = "America/Vancouver";
 const json = (o, status = 200) => Response.json(o, { status, headers: { "Cache-Control": "no-store" } });
@@ -53,6 +54,13 @@ export async function GET(req) {
     GROUP BY 1 ORDER BY n DESC, ref LIMIT 10`;
   const k = (n) => (n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, "") + "K" : String(n));
 
+  // Pass It On January (api/_campaign.js): the running total so far, for weeks that overlap the campaign.
+  let campaign = null;
+  const [{ last }] = await sql`SELECT to_char(${start}::date + 6, 'YYYY-MM-DD') AS last`;
+  if (CAMPAIGN.on && start <= CAMPAIGN.end && last >= CAMPAIGN.start) {
+    try { campaign = await totals(); } catch (e) { console.error(e); }
+  }
+
   let orgs = {};
   try { orgs = (await buildData()).orgs || {}; } catch (e) { /* names are a nicety; IDs still link the charity */ }
   const name = (id) => (orgs[id] && (orgs[id].short || orgs[id].name)) || id;
@@ -70,6 +78,7 @@ export async function GET(req) {
     visitors: pv.visitors,
     pageviews: pv.views,
     topReferrers: refs.map((r) => `${r.ref || "Direct"} ${k(r.n)}`).join("\n"),
+    ...(campaign ? { campaignItems: campaign.total, campaignUsed: campaign.used } : {}),
   };
   if (url.searchParams.get("dry")) return json(summary);
   const hook = process.env.AIRTABLE_SUMMARY_HOOK;

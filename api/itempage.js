@@ -52,7 +52,7 @@ function card(g, orgs) {
   return `<article class="res"><p class="org"><a href="${url}">${where}</a></p><h3 class="want">${esc(l.title)}</h3>` +
     (l.items && l.items.toLowerCase() !== l.title.toLowerCase() ? `<p class="items">${esc(l.items)}</p>` : "") +
     (l.case ? `<p class="why">♥ ${esc(l.case)}</p>` : "") +
-    `<ul class="itemhow">${hows}</ul><p class="cardfoot"><a class="also" href="${url}">More about ${esc(top.short || top.name)} <span aria-hidden="true">→</span></a></p></article>`;
+    `<ul class="itemhow">${hows}</ul><p class="cardfoot"><a class="also" href="${url}">More about ${esc(top.short || top.name)} <span aria-hidden="true">→</span></a><a class="piobtn" href="/pass-it-on${/^rec[A-Za-z0-9]{14}$/.test(l.org || "") ? "?org=" + l.org : ""}">I passed it on! 💚</a></p></article>`;
 }
 function page({ title, desc, canonical, h1, sub, body, noindex }) {
   return `<!doctype html>
@@ -63,7 +63,7 @@ function page({ title, desc, canonical, h1, sub, body, noindex }) {
 ${ICONS}
 <link rel="stylesheet" href="/styles.css">
 <style>.itemhow{list-style:none;padding:0;margin:0 0 4px;font:17px/1.45 system-ui,sans-serif}.itemhow li{margin:2px 0}.itemlinks{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;font:16px system-ui,sans-serif}.itemlinks a{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none}.itemlinks a:hover{border-color:var(--brand);color:var(--brand)}</style>
-<script defer src="/_vercel/insights/script.js"></script><script defer src="/pv.js"></script>
+<script defer src="/_vercel/insights/script.js"></script><script defer src="/pv.js"></script><script defer src="/pio.js"></script>
 </head><body>
 ${TOP}
 <header><div class="wrap"><div class="hero">

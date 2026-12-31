@@ -20,6 +20,10 @@
     {
       "source": "/donate/:item",
       "destination": "/api/itempage?item=:item"
+    },
+    {
+      "source": "/pass-it-on",
+      "destination": "/api/passiton"
     }
   ],
   "functions": {
