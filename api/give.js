@@ -19,7 +19,7 @@ export function looksOdd(what) {
 }
 
 export async function POST(req) {
-  if (status() !== "live") return bad("Kind January isn't running right now.", 409);
+  if (status() !== "live") return bad("The January goal isn't running right now.", 409);
   let b;
   try { b = await req.json(); } catch (e) { return bad("Something went wrong. Please try again."); }
   if (!b || typeof b !== "object") return bad("Something went wrong. Please try again.");

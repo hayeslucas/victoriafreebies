@@ -67,7 +67,7 @@
       .then(function (d) {
         send.disabled = false; send.textContent = "Count it";
         if (!d.ok) return fail(d.error || "Sorry, that didn't go through. Please try again in a minute.");
-        $("g-thanks").textContent = "Your " + (items === 1 ? "item is" : items + " items are") + " added to Victoria’s Kind January goal. The bar updates within a few minutes.";
+        $("g-thanks").textContent = "Your " + (items === 1 ? "item is" : items + " items are") + " added to Victoria’s January goal. The bar updates within a few minutes.";
         form.hidden = true; $("givedone").hidden = false; $("givedone").focus();
         window.scrollTo(0, 0);
       })

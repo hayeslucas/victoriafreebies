@@ -39,7 +39,7 @@ async function setup(sql) {
     ref text,
     vid text NOT NULL
   )`;
-  // Kind January: one row per "Count your donation" report, only to spot repeats from one device
+  // January goal: one row per "Count your donation" report, only to spot repeats from one device
   // (vid is the same daily-changing code as pageviews; sig is a hash of what was reported). No report details.
   await sql`CREATE TABLE IF NOT EXISTS gives (
     id bigserial PRIMARY KEY,

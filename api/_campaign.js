@@ -1,14 +1,14 @@
-// Kind January: the one place to change the campaign's name, tagline, goal and dates.
+// January goal: the one place to change the campaign's name, tagline, goal and dates.
 // Everything else (the progress bar, the "Count it" buttons and page, the weekly summary) reads it from here.
 // On: false hides the whole campaign from the site.
 export const CAMPAIGN = {
   on: true,
-  name: "Kind January",
+  name: "Victoria’s January goal", // shown as the bar's label (in capitals)
   tagline: "Give it to someone who needs it.",
   goal: 300, // raise it here when it's reached; the bar and the celebration message follow
   start: "2026-12-31", // donations reported on these dates (Victoria time) count, inclusive. Started a day early (Dec 31) so Lucas could see it working; untick Counted on test rows.
   end: "2027-01-31",
-  // After the end date the bar says "Victoria gave [X] items this Kind January, thank you!" until on is set to false.
+  // After the end date the bar says "Victoria gave [X] items this January, thank you!" until on is set to false.
   // Reports that look unusual arrive in Airtable with Counted unticked and "Held because" filled in, for Lucas to check.
   hold: { items: 50, big: 3, perDay: 5 }, // more than 50 items in all, more than 3 big things, or past 5 reports a day from one device
 };
