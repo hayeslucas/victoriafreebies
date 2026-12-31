@@ -30,21 +30,23 @@
 </div>
 <div class="gf">
 <label for="g-what">What did you give?</label>
-<input type="text" id="g-what" name="what" maxlength="300" placeholder="e.g. winter coats, a toaster" required>
+<input type="text" id="g-what" name="what" maxlength="300" placeholder="e.g. 4 shirts, 2 pairs of socks, a couch" required>
 </div>
-<fieldset class="gf"><legend class="lbl">What size was it?</legend>
-<div class="gkind"><label class="gchip"><input type="radio" name="size" value="Small things" required><span>Small things<small>clothes, books, toiletries</small></span></label><label class="gchip"><input type="radio" name="size" value="A bag or box"><span>A bag or box</span></label><label class="gchip"><input type="radio" name="size" value="Small furniture or appliance"><span>Small furniture or appliance<small>chair, microwave</small></span></label><label class="gchip"><input type="radio" name="size" value="Big furniture"><span>Big furniture<small>bed, couch, dresser</small></span></label></div>
-<p class="ghelp">A mix? Pick the biggest thing.</p></fieldset>
-<div class="gf gf2">
-<div><label for="g-items">How many items?</label>
-<input type="number" id="g-items" name="items" min="1" max="100" step="1" inputmode="numeric" required></div>
-<fieldset><legend class="lbl">New or used?</legend>
+<fieldset class="gf"><legend class="lbl">How many?</legend>
+<div class="gsteps"><div class="gstep"><span class="gsl" id="g-small-l">Small<small>clothes, books, toys</small></span><span class="gctl"><button type="button" class="gpm" data-step="small" data-d="-1" aria-label="One less small">−</button><input type="number" id="g-small" name="small" min="0" max="200" step="1" value="0" inputmode="numeric" aria-labelledby="g-small-l"><button type="button" class="gpm" data-step="small" data-d="1" aria-label="One more small">+</button></span></div><div class="gstep"><span class="gsl" id="g-medium-l">Medium<small>chair, lamp, microwave</small></span><span class="gctl"><button type="button" class="gpm" data-step="medium" data-d="-1" aria-label="One less medium">−</button><input type="number" id="g-medium" name="medium" min="0" max="200" step="1" value="0" inputmode="numeric" aria-labelledby="g-medium-l"><button type="button" class="gpm" data-step="medium" data-d="1" aria-label="One more medium">+</button></span></div><div class="gstep"><span class="gsl" id="g-big-l">Big<small>bed, couch, dresser</small></span><span class="gctl"><button type="button" class="gpm" data-step="big" data-d="-1" aria-label="One less big">−</button><input type="number" id="g-big" name="big" min="0" max="200" step="1" value="0" inputmode="numeric" aria-labelledby="g-big-l"><button type="button" class="gpm" data-step="big" data-d="1" aria-label="One more big">+</button></span></div></div>
+<p class="gtotal" id="g-total" aria-live="polite">0 items</p>
+<p class="ghelp">Count each thing: a bag of 10 shirts is 10 small.</p></fieldset>
+<fieldset class="gf"><legend class="lbl">New or used?</legend>
 <div class="gkind"><label class="gchip"><input type="radio" name="kind" value="Used" required><span>Used</span></label><label class="gchip"><input type="radio" name="kind" value="New"><span>New</span></label></div><p class="ghelp">A mix? Pick whichever most of them were.</p></fieldset>
-</div>
 <div class="gf">
-<label for="g-email">Email <span class="opt">(optional)</span></label>
+<label for="g-email">Email <span class="opt" id="g-emailopt">(optional)</span></label>
 <input type="email" id="g-email" name="email" maxlength="200" autocomplete="email">
 <p class="ghelp">Only if you’d like us to be able to thank you or check a detail. It’s never shown or shared.</p>
+</div>
+<div class="gf gbiz">
+<label class="check"><input type="checkbox" id="g-isbiz"> I’m giving for a business</label>
+<div id="g-bizbox" hidden><label for="g-biz" class="sublbl">Business name</label><input type="text" id="g-biz" name="business" maxlength="120" autocomplete="organization">
+<p class="ghelp">We’d love to thank you. We’ll email you about ways to recognise businesses that give.</p></div>
 </div>
 <div class="hp" aria-hidden="true"><label for="g-website">Leave this empty</label><input type="text" id="g-website" name="website" tabindex="-1" autocomplete="off"></div>
 <p class="gerr" id="g-err" role="alert" hidden></p>

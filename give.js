@@ -28,20 +28,39 @@
     if (d && d.status !== "live") { form.hidden = true; $("giveoff").hidden = false; }
   }).catch(function () {});
 
+  // Small / Medium / Big counters: tap − or +, or type a number. The running total shows underneath.
+  var KEYS = ["small", "medium", "big"];
+  function num(k) { var v = Math.round(Number($("g-" + k).value)); return v > 0 ? Math.min(v, 200) : 0; }
+  function counts() { var c = {}; KEYS.forEach(function (k) { c[k] = num(k); }); c.total = c.small + c.medium + c.big; return c; }
+  function showTotal() { var t = counts().total; $("g-total").textContent = t + (t === 1 ? " item" : " items"); }
+  form.addEventListener("input", function () { err.hidden = true; });
+  form.addEventListener("click", function (e) {
+    var b = e.target.closest(".gpm"); if (!b) return;
+    err.hidden = true;
+    var k = b.getAttribute("data-step"); $("g-" + k).value = Math.max(0, Math.min(200, num(k) + Number(b.getAttribute("data-d")))); showTotal();
+  });
+  KEYS.forEach(function (k) { $("g-" + k).addEventListener("input", showTotal); });
+
+  // "I'm giving for a business": shows the business name box and makes email required.
+  function biz() { var on = $("g-isbiz").checked; $("g-bizbox").hidden = !on; $("g-emailopt").textContent = on ? "(needed for businesses)" : "(optional)"; }
+  $("g-isbiz").addEventListener("change", function () { biz(); if ($("g-isbiz").checked) $("g-biz").focus(); });
+
   function fail(msg, field) { err.textContent = msg; err.hidden = false; if (field) field.focus(); }
   form.addEventListener("submit", function (e) {
     e.preventDefault(); err.hidden = true;
-    var kind = form.querySelector("input[name=kind]:checked"), size = form.querySelector("input[name=size]:checked"), items = Math.round(Number($("g-items").value));
+    var kind = form.querySelector("input[name=kind]:checked"), c = counts(), items = c.total, isBiz = $("g-isbiz").checked;
     var body = {
       org: sel.value !== "other" ? sel.value : "", other: sel.value === "other" ? other.value.trim() : "",
-      what: $("g-what").value.trim(), items: items, kind: kind ? kind.value : "", size: size ? size.value : "", email: $("g-email").value.trim(),
+      what: $("g-what").value.trim(), small: c.small, medium: c.medium, big: c.big, kind: kind ? kind.value : "", email: $("g-email").value.trim(),
+      business: isBiz ? $("g-biz").value.trim() : "",
       website: $("g-website").value, ms: Date.now() - loaded
     };
     if (!body.org && !body.other) return fail(sel.value === "other" ? "Please type the charity’s name." : "Please choose the charity you gave to.", sel.value === "other" ? other : sel);
     if (!body.what) return fail("Please say what you gave.", $("g-what"));
-    if (!(items >= 1 && items <= 100)) return fail("Please enter how many items, from 1 to 100.", $("g-items"));
-    if (!body.size) return fail("Please choose what size it was.", form.querySelector("input[name=size]"));
+    if (items < 1) return fail("Please tap + to count what you gave.", form.querySelector(".gpm[data-d='1']"));
     if (!body.kind) return fail("Please choose new or used.", form.querySelector("input[name=kind]"));
+    if (isBiz && !body.business) return fail("Please add the business name.", $("g-biz"));
+    if (isBiz && !body.email) return fail("Please add an email so we can reach your business.", $("g-email"));
     send.disabled = true; send.textContent = "Sending…";
     fetch("/api/give", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
@@ -55,7 +74,7 @@
       .catch(function () { send.disabled = false; send.textContent = "Count it"; fail("Sorry, that didn't go through. Please check your connection and try again."); });
   });
   $("g-again").addEventListener("click", function () {
-    form.reset(); if (want) sel.value = want; toggle(); loaded = Date.now();
+    form.reset(); if (want) sel.value = want; toggle(); biz(); showTotal(); loaded = Date.now();
     $("givedone").hidden = true; form.hidden = false; $("g-what").focus();
   });
 })();
