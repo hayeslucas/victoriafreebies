@@ -52,7 +52,7 @@ function card(g, orgs) {
   return `<article class="res"><p class="org"><a href="${url}">${where}</a></p><h3 class="want">${esc(l.title)}</h3>` +
     (l.items && l.items.toLowerCase() !== l.title.toLowerCase() ? `<p class="items">${esc(l.items)}</p>` : "") +
     (l.case ? `<p class="why">♥ ${esc(l.case)}</p>` : "") +
-    `<ul class="itemhow">${hows}</ul><p class="cardfoot"><a class="also" href="${url}">More about ${esc(top.short || top.name)} <span aria-hidden="true">→</span></a><a class="piobtn" href="/i-passed-it-on${/^rec[A-Za-z0-9]{14}$/.test(l.org || "") ? "?org=" + l.org : ""}">I passed it on! 💚</a></p></article>`;
+    `<ul class="itemhow">${hows}</ul><p class="cardfoot"><a class="also" href="${url}">More about ${esc(top.short || top.name)} <span aria-hidden="true">→</span></a><a class="piobtn" href="/i-passed-it-on${/^rec[A-Za-z0-9]{14}$/.test(l.org || "") ? "?org=" + l.org : ""}">Gave here? Count it <span aria-hidden="true">→</span></a></p></article>`;
 }
 function page({ title, desc, canonical, h1, sub, body, noindex }) {
   return `<!doctype html>

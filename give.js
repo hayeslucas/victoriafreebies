@@ -1,4 +1,4 @@
-/* The "I passed it on!" page: fills the charity list from /api/listings (preselecting ?org=rec…), then sends the
+/* The "Count your donation" page (/i-passed-it-on): fills the charity list from /api/listings (preselecting ?org=rec…), then sends the
    report to /api/give. The campaign name and status come from /api/campaign through pio.js. */
 (function () {
   "use strict";
@@ -45,13 +45,13 @@
     fetch("/api/give", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
       .then(function (d) {
-        send.disabled = false; send.textContent = "Add it to the goal";
+        send.disabled = false; send.textContent = "Count it";
         if (!d.ok) return fail(d.error || "Sorry, that didn't go through. Please try again in a minute.");
         $("g-thanks").textContent = "Your " + (items === 1 ? "item is" : items + " items are") + " added to Victoria’s Kind January goal. The bar updates within a few minutes.";
         form.hidden = true; $("givedone").hidden = false; $("givedone").focus();
         window.scrollTo(0, 0);
       })
-      .catch(function () { send.disabled = false; send.textContent = "Add it to the goal"; fail("Sorry, that didn't go through. Please check your connection and try again."); });
+      .catch(function () { send.disabled = false; send.textContent = "Count it"; fail("Sorry, that didn't go through. Please check your connection and try again."); });
   });
   $("g-again").addEventListener("click", function () {
     form.reset(); if (want) sel.value = want; toggle(); loaded = Date.now();

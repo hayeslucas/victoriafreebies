@@ -1,4 +1,4 @@
-// POST /api/give  ← the "I passed it on!" page (i-passed-it-on.html)
+// POST /api/give  ← the "Count your donation" page (i-passed-it-on.html)
 // Checks the report and passes it to the Airtable automation "Kind January: log a report" (AIRTABLE_GIVE_HOOK),
 // which adds a Campaign Donations row with Counted ticked. Nothing is sent back except ok or an error message,
 // and no report is ever shown on the site: only the totals in /api/campaign.

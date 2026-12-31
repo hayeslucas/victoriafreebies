@@ -1,4 +1,4 @@
-/* Kind January: the progress bar (#pio on the home page), the "I passed it on!" buttons (.piobtn) and the
+/* Kind January: the progress bar (#pio on the home page), the "Count it" buttons (.piobtn) and the
    gentle prompt after someone taps a charity's Directions, Call, Email or Website link.
    Name, goal and dates come from /api/campaign (set in api/_campaign.js), a total cached for a few minutes. */
 (function () {
@@ -7,7 +7,7 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function n(x) { return Number(x || 0).toLocaleString("en-CA"); }
   function href(org) { return "/i-passed-it-on" + (org && /^rec[A-Za-z0-9]{14}$/.test(org) ? "?org=" + org : ""); }
-  var BTN = "I passed it on! 💚";
+  var BTN = 'Count my donation <span aria-hidden="true">→</span>';
 
   function bar(d) {
     var el = document.getElementById("pio"); if (!el) return;
@@ -26,7 +26,7 @@
       h += hit
         ? '<p class="pio-big">🎉 We did it! <b>' + n(total) + "</b> items given, past our goal of " + n(goal) + ". Keep them coming!</p>"
         : '<p class="pio-big"><b>' + n(total) + "</b> of " + n(goal) + " items given so far</p>";
-      h += jar + used + '<p class="pio-act"><a class="piobtn big" href="' + href() + '">' + BTN + '</a><span class="pio-how">Gave something to a Victoria charity this month? Add it to the goal.</span></p>';
+      h += jar + used + '<p class="pio-act"><a class="piobtn big" href="' + href() + '">' + BTN + '</a><span class="pio-how">Gave to a Victoria charity this month? Add it to the ' + n(goal) + '-item goal. Takes 30 seconds.</span></p>';
     }
     el.innerHTML = h; el.hidden = false;
   }
@@ -39,7 +39,7 @@
     if (toast) toast.remove();
     toast = document.createElement("div");
     toast.className = "piotoast"; toast.setAttribute("role", "status");
-    toast.innerHTML = '<span>Giving this away? Add it to Victoria’s goal 💚</span><a class="piobtn" href="' + href(org) + '">Add it</a><button type="button" class="pio-x" aria-label="Close">×</button>';
+    toast.innerHTML = '<span>Giving this away? Count it toward Victoria’s ' + n(data.goal) + '-item goal 💚</span><a class="piobtn" href="' + href(org) + '">Count it <span aria-hidden="true">→</span></a><button type="button" class="pio-x" aria-label="Close">×</button>';
     toast.querySelector(".pio-x").onclick = function () { toast.remove(); toast = null; };
     document.body.appendChild(toast);
     setTimeout(function () { if (toast) { toast.remove(); toast = null; } }, 15000);

@@ -1,5 +1,5 @@
 // Kind January: the one place to change the campaign's name, tagline, goal and dates.
-// Everything else (the progress bar, the "I passed it on!" buttons and page, the weekly summary) reads it from here.
+// Everything else (the progress bar, the "Count it" buttons and page, the weekly summary) reads it from here.
 // On: false hides the whole campaign from the site.
 export const CAMPAIGN = {
   on: true,
