@@ -1,4 +1,4 @@
-/* Kind January: the progress bar (#pio on the home page), the "Count it" buttons (.piobtn) and the
+/* January goal: the progress bar (#pio on the home page), the "Count it" buttons (.piobtn) and the
    gentle prompt after someone taps a charity's Directions, Call, Email or Website link.
    Name, goal and dates come from /api/campaign (set in api/_campaign.js), a total cached for a few minutes. */
 (function () {
@@ -14,13 +14,13 @@
     var total = d.total || 0, goal = d.goal || 1, pct = Math.min(100, Math.round((total / goal) * 100)), hit = total >= goal;
     // Estimated pounds (Airtable works it out from each report's size), so a bed counts for more than a book here.
     var used = '<p class="pio-small">' + (d.lbs ? "About <b>" + n(d.lbs) + " lbs</b> kept out of the landfill" + (d.used ? ", with <b>" + n(d.used) + "</b> used item" + (d.used === 1 ? "" : "s") + " given a second home." : ".")
-      : "Every used item passed on is one less thing in the landfill.") + "</p>";
+      : "Every used item given is one less thing in the landfill.") + "</p>";
     // The percent sits inside the fill once it's wide enough to hold it.
     var jar = '<div class="pio-jar" role="progressbar" aria-valuemin="0" aria-valuemax="' + goal + '" aria-valuenow="' + Math.min(total, goal) + '" aria-label="' + esc(n(total) + " of " + n(goal) + " items") + '">' +
       '<div class="pio-fill" style="width:' + Math.max(pct, total ? 3 : 0) + '%">' + (pct >= 12 ? '<span class="pio-pct">' + pct + "%</span>" : "") + "</div></div>";
     var h = '<p class="pio-k">' + esc(d.name) + (d.tagline ? '<span class="pio-tag"> · ' + esc(d.tagline) + "</span>" : "") + "</p>";
     if (d.status === "done") {
-      h += '<p class="pio-big">Victoria gave <b>' + n(total) + "</b> items this " + esc(d.name) + ", thank you! 💚</p>" + jar + used;
+      h += '<p class="pio-big">Victoria gave <b>' + n(total) + "</b> items this January, thank you! 💚</p>" + jar + used;
     } else if (d.status === "soon") {
       h += '<p class="pio-big">Starting January 1: let’s give <b>' + n(goal) + "</b> things to Victoria charities together.</p>";
     } else {
