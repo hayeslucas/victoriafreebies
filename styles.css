@@ -474,7 +474,7 @@ html.pio-live .piobtn{display:inline-flex}
 .pio .pio-jar{border-color:var(--res-gold);background:repeating-linear-gradient(-45deg,#fbf1d9 0 10px,#fffaf0 10px 20px);overflow:visible;margin-bottom:6px}
 .pio .pio-fill{background:linear-gradient(90deg,var(--res-gold),#6cbf84 55%,var(--brand))}
 .pio-tick{position:absolute;top:-2px;bottom:-2px;width:2px;margin-left:-1px;background:var(--res-gold);opacity:.7}
-.pio-miles{position:relative;height:20px;margin:0 0 10px;font:700 13px system-ui,sans-serif;color:var(--mute)}
+.pio-miles{position:relative;height:20px;margin:0 0 16px;font:700 13px system-ui,sans-serif;color:var(--mute)}
 .pio-miles span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
 .pio-miles span:last-child{transform:translateX(-100%)}
 .pio-miles span.hit{color:var(--res-ink)}
