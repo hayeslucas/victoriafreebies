@@ -472,3 +472,5 @@ html.pio-live .piobtn{display:inline-flex}
 .gerr{margin:0;padding:12px 14px;border-radius:12px;background:var(--reqbg);color:var(--req);font:600 17px system-ui,sans-serif}
 .giveform button{justify-self:start}
 .givedone h2{margin-bottom:8px}.gactions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0 0}
+.gchip small{display:block;font-weight:400;font-size:14px;color:var(--mute);margin-top:1px}
+.gchip:has(small) span{border-radius:16px}

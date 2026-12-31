@@ -31,15 +31,16 @@
   function fail(msg, field) { err.textContent = msg; err.hidden = false; if (field) field.focus(); }
   form.addEventListener("submit", function (e) {
     e.preventDefault(); err.hidden = true;
-    var kind = form.querySelector("input[name=kind]:checked"), items = Math.round(Number($("g-items").value));
+    var kind = form.querySelector("input[name=kind]:checked"), size = form.querySelector("input[name=size]:checked"), items = Math.round(Number($("g-items").value));
     var body = {
       org: sel.value !== "other" ? sel.value : "", other: sel.value === "other" ? other.value.trim() : "",
-      what: $("g-what").value.trim(), items: items, kind: kind ? kind.value : "", email: $("g-email").value.trim(),
+      what: $("g-what").value.trim(), items: items, kind: kind ? kind.value : "", size: size ? size.value : "", email: $("g-email").value.trim(),
       website: $("g-website").value, ms: Date.now() - loaded
     };
     if (!body.org && !body.other) return fail(sel.value === "other" ? "Please type the charity’s name." : "Please choose the charity you gave to.", sel.value === "other" ? other : sel);
     if (!body.what) return fail("Please say what you gave.", $("g-what"));
     if (!(items >= 1 && items <= 100)) return fail("Please enter how many items, from 1 to 100.", $("g-items"));
+    if (!body.size) return fail("Please choose what size it was.", form.querySelector("input[name=size]"));
     if (!body.kind) return fail("Please choose new or used.", form.querySelector("input[name=kind]"));
     send.disabled = true; send.textContent = "Sending…";
     fetch("/api/give", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })

@@ -39,6 +39,16 @@ async function setup(sql) {
     ref text,
     vid text NOT NULL
   )`;
+  // Kind January: one row per "Count your donation" report, only to spot repeats from one device
+  // (vid is the same daily-changing code as pageviews; sig is a hash of what was reported). No report details.
+  await sql`CREATE TABLE IF NOT EXISTS gives (
+    id bigserial PRIMARY KEY,
+    at timestamptz NOT NULL DEFAULT now(),
+    day date NOT NULL,
+    vid text NOT NULL,
+    sig text NOT NULL
+  )`;
+  await sql`CREATE INDEX IF NOT EXISTS gives_day_vid ON gives (day, vid)`;
   await sql`CREATE INDEX IF NOT EXISTS pageviews_day ON pageviews (day)`;
   await sql`CREATE INDEX IF NOT EXISTS searches_at ON searches (at)`;
   await sql`CREATE INDEX IF NOT EXISTS clicks_at ON clicks (at)`;

@@ -12,8 +12,9 @@
   function bar(d) {
     var el = document.getElementById("pio"); if (!el) return;
     var total = d.total || 0, goal = d.goal || 1, pct = Math.min(100, Math.round((total / goal) * 100)), hit = total >= goal;
-    var used = d.used ? '<p class="pio-small"><b>' + n(d.used) + "</b> used item" + (d.used === 1 ? "" : "s") + " given a second home. Every used item passed on is one less thing in the landfill.</p>"
-      : '<p class="pio-small">Every used item passed on is one less thing in the landfill.</p>';
+    // Estimated pounds (Airtable works it out from each report's size), so a bed counts for more than a book here.
+    var used = '<p class="pio-small">' + (d.lbs ? "About <b>" + n(d.lbs) + " lbs</b> kept out of the landfill" + (d.used ? ", with <b>" + n(d.used) + "</b> used item" + (d.used === 1 ? "" : "s") + " given a second home." : ".")
+      : "Every used item passed on is one less thing in the landfill.") + "</p>";
     // The percent sits inside the fill once it's wide enough to hold it.
     var jar = '<div class="pio-jar" role="progressbar" aria-valuemin="0" aria-valuemax="' + goal + '" aria-valuenow="' + Math.min(total, goal) + '" aria-label="' + esc(n(total) + " of " + n(goal) + " items") + '">' +
       '<div class="pio-fill" style="width:' + Math.max(pct, total ? 3 : 0) + '%">' + (pct >= 12 ? '<span class="pio-pct">' + pct + "%</span>" : "") + "</div></div>";
