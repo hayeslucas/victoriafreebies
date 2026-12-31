@@ -33,7 +33,8 @@
       h += hit
         ? '<p class="pio-big">🎉 We did it! <b>' + n(total) + "</b> items given, past our goal of " + n(goal) + ". Keep them coming!</p>"
         : '<p class="pio-big"><b>' + n(total) + "</b> of " + n(goal) + " items given so far</p>";
-      h += jar + used + '<p class="pio-act"><a class="piobtn big" href="' + href() + '">' + BTN + '</a><span class="pio-how">Gave to a Victoria charity this month? Add it to the ' + n(goal) + '-item goal. Takes 30 seconds.</span></p>';
+      // No landfill line while the campaign runs (too much text around the button); it comes back in the thank-you at the end.
+      h += jar + '<p class="pio-act"><a class="piobtn big" href="' + href() + '">' + BTN + '</a><span class="pio-how">Gave to a Victoria charity this month? Add it to the ' + n(goal) + '-item goal. Takes 30 seconds.</span></p>';
     }
     el.innerHTML = h; el.hidden = false;
   }
