@@ -31,6 +31,15 @@ async function setup(sql) {
     place text NOT NULL DEFAULT 'Search',
     airtable_id text UNIQUE
   )`;
+  await sql`CREATE TABLE IF NOT EXISTS pageviews (
+    id bigserial PRIMARY KEY,
+    at timestamptz NOT NULL DEFAULT now(),
+    day date NOT NULL,
+    path text NOT NULL,
+    ref text,
+    vid text NOT NULL
+  )`;
+  await sql`CREATE INDEX IF NOT EXISTS pageviews_day ON pageviews (day)`;
   await sql`CREATE INDEX IF NOT EXISTS searches_at ON searches (at)`;
   await sql`CREATE INDEX IF NOT EXISTS clicks_at ON clicks (at)`;
 }

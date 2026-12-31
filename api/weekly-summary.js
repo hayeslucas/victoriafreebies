@@ -1,7 +1,8 @@
 // GET /api/weekly-summary  (Vercel cron, Mondays; see vercel.json)
 // Sums up last week's searches and clicks from Postgres and sends one row to Airtable's Weekly Summary
 // table through the "Log weekly summary" automation's webhook (AIRTABLE_SUMMARY_HOOK):
-// top searches, every search of the week (allSearches), searches that found nothing, and clicks per charity.
+// top searches, every search of the week (allSearches), searches that found nothing, clicks per charity, and
+// visitors, page views and top referrers from the site's own visit count (api/pv.js).
 // Vercel's cron sends "Authorization: Bearer <CRON_SECRET>". To redo a week by hand:
 //   curl -H "Authorization: Bearer $CRON_SECRET" "https://victoriainkind.ca/api/weekly-summary?week=2026-11-30"
 // (week = the Monday it starts, Victoria time; add &dry=1 to see the summary without sending it).
@@ -44,6 +45,14 @@ export async function GET(req) {
     FROM clicks WHERE (at AT TIME ZONE ${TZ}) >= ${start}::date AND (at AT TIME ZONE ${TZ}) < ${start}::date + 7
     GROUP BY org_id ORDER BY n DESC`;
 
+  // Visitors are counted the way Vercel counts them: different visitors each day, added up over the week.
+  const [pv] = await sql`SELECT count(*)::int AS views, count(DISTINCT (day, vid))::int AS visitors
+    FROM pageviews WHERE day >= ${start}::date AND day < ${start}::date + 7`;
+  const refs = await sql`SELECT coalesce(ref, '') AS ref, count(DISTINCT (day, vid))::int AS n
+    FROM pageviews WHERE day >= ${start}::date AND day < ${start}::date + 7
+    GROUP BY 1 ORDER BY n DESC, ref LIMIT 10`;
+  const k = (n) => (n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, "") + "K" : String(n));
+
   let orgs = {};
   try { orgs = (await buildData()).orgs || {}; } catch (e) { /* names are a nicety; IDs still link the charity */ }
   const name = (id) => (orgs[id] && (orgs[id].short || orgs[id].name)) || id;
@@ -58,6 +67,9 @@ export async function GET(req) {
     noResultSearches: none.map((r) => `${r.query} (${r.n})`).join("\n"),
     clicksByCharity: clicks.map((c) => `${name(c.org_id)}: ${c.n} (${parts(c)})`).join("\n"),
     charityIds: clicks.map((c) => c.org_id).join(","),
+    visitors: pv.visitors,
+    pageviews: pv.views,
+    topReferrers: refs.map((r) => `${r.ref || "Direct"} ${k(r.n)}`).join("\n"),
   };
   if (url.searchParams.get("dry")) return json(summary);
   const hook = process.env.AIRTABLE_SUMMARY_HOOK;
