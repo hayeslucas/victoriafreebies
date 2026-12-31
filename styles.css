@@ -474,3 +474,14 @@ html.pio-live .piobtn{display:inline-flex}
 .givedone h2{margin-bottom:8px}.gactions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0 0}
 .gchip small{display:block;font-weight:400;font-size:14px;color:var(--mute);margin-top:1px}
 .gchip:has(small) span{border-radius:16px}
+/* Small / Medium / Big counters on the Count your donation page */
+.gsteps{display:grid;gap:10px}
+.gstep{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 16px;border:2px solid var(--line);border-radius:14px;background:var(--card)}
+.gsl{font:700 19px/1.2 system-ui,sans-serif}.gsl small{display:block;font-weight:400;font-size:15px;color:var(--mute);margin-top:2px}
+.gctl{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.gpm{width:48px;height:48px;padding:0;border-radius:999px;font:700 26px/1 system-ui,sans-serif;background:var(--accbg);color:var(--ink);border:2px solid var(--brand)}
+.gpm:active{filter:brightness(.95)}
+.giveform .gctl input[type=number]{width:62px;padding:8px 4px;text-align:center;font:700 22px system-ui,sans-serif;border:0;background:none;-moz-appearance:textfield;appearance:textfield}
+.gctl input::-webkit-inner-spin-button,.gctl input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.gtotal{margin:10px 0 0;font:700 19px system-ui,sans-serif;color:var(--brand);text-align:right}
+.gbiz .check{font-size:18px}
