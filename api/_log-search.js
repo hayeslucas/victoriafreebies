@@ -1,4 +1,4 @@
-// POST /api/search  { search, results, charities, where }
+// POST /api/search (rewritten to /api/log?t=search)  { search, results, charities, where }
 // Saves what donors search for to the searches table in Postgres (api/_db.js). Nothing about the person
 // is saved: no IP address, no browser details, only the words typed and how many results they got.
 import { db, fallback } from "./_db.js";

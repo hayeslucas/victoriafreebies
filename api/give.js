@@ -47,7 +47,7 @@ export async function POST(req) {
   if (items > H.items) why.push(`more than ${H.items} items`);
   if (big > H.big) why.push(`more than ${H.big} big things`);
   if (looksOdd(what)) why.push("description looks odd");
-  // Repeats from one device: same daily code as the visit count (api/pv.js), never the IP address itself.
+  // Repeats from one device: same daily code as the visit count (api/_log-pv.js), never the IP address itself.
   const d = db();
   if (d) {
     try {

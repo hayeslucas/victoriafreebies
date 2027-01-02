@@ -1,4 +1,4 @@
-// POST /api/click  { org, action, where }
+// POST /api/click (rewritten to /api/log?t=click)  { org, action, where }
 // Counts taps on a charity's contact details (Directions, Call, Email, Website): a sign someone is on their way
 // to donate. Saves a row to the clicks table in Postgres (api/_db.js). Nothing about the person is saved:
 // only which charity (its Airtable record ID) and which button.

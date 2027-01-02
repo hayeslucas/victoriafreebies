@@ -1,4 +1,4 @@
-// POST /api/pv  { p: path, r: referring site }  (sent by /pv.js on every page)
+// POST /api/pv (rewritten to /api/log?t=pv)  { p: path, r: referring site }  (sent by /pv.js on every page)
 // The site's own visit count, kept in Postgres so traffic history outlasts Vercel Analytics' 30 days and its
 // monthly event cap. api/weekly-summary.js adds each week's visitors, page views and top referrers to Airtable.
 // No cookies and no personal data: the IP address is never stored. To count different visitors per day (as
