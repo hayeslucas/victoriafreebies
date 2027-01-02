@@ -263,6 +263,9 @@ section.oloc,section.owish{padding-block:0}#page{padding-bottom:36px}
 /* Home page: "Run a charity?" pill that opens to the charity forms */
 @property --fcang{syntax:"<angle>";inherits:false;initial-value:0deg}
 header{position:relative}
+/* About page: the mission sits in the header under "About", one short line set large so it reads as a statement */
+.kicker{font:700 14px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin:6px 0 6px}
+.mission-line{font-size:clamp(24px,3.2vw,32px);line-height:1.3;color:var(--ink);margin:0;max-width:34ch}
 /* About page: "Hi, I'm Lucas" with a photo, beside the text on wide screens and above it on phones */
 .founder{display:grid;grid-template-columns:260px 1fr;gap:32px;align-items:center}
 .founder img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:20px;border:2px solid var(--line);box-shadow:0 12px 30px rgb(0 0 0/.10)}
