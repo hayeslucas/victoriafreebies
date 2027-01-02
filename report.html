@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Report a donation · Reuse Partners · Victoria In Kind</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml"><link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0b5d57">
+<link rel="stylesheet" href="/styles.css">
+</head><body>
+
+<div class="topbar" id="topbar"><nav class="wrap" aria-label="Main"><a class="logo" href="/"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9"/><path d="M16 24s-7.5-4.6-7.5-9.6A4.1 4.1 0 0 1 16 12a4.1 4.1 0 0 1 7.5 2.4C23.5 19.4 16 24 16 24z"/></svg><span>Victoria In Kind</span></a><div class="navlinks"><span class="navpill" aria-hidden="true"></span><a href="/"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></svg>Search</a><a href="/wish-list">Wish List<span class="new" aria-label="new">NEW</span></a><a href="/org"><span class="full">All Charities</span><span class="short">Charities</span></a><a href="/about">About</a></div></nav></div>
+<header><div class="wrap">
+<div class="hero">
+<h1>Report a donation</h1>
+<p class="sub" id="r-sub">Reuse Partners: tell us what your business gave to a Victoria charity. Takes a minute.</p>
+</div></div></header>
+
+<main><div class="wrap give">
+<div class="panel" id="r-bad" hidden><p id="r-badmsg">This report link isn’t active. Please email <a href="mailto:info@victoriainkind.ca">info@victoriainkind.ca</a> for a new one.</p></div>
+
+<form class="panel giveform" id="giveform" novalidate hidden>
+<div class="gf">
+<label for="g-org">Which charity was it given to?</label>
+<select id="g-org" name="org" required><option value="">Loading charities…</option></select>
+<div id="g-otherbox" hidden><label for="g-other" class="sublbl">Charity’s name</label><input type="text" id="g-other" name="other" maxlength="120" autocomplete="off"></div>
+</div>
+<div class="gf">
+<label for="g-what">What was given?</label>
+<input type="text" id="g-what" name="what" maxlength="300" placeholder="e.g. 2 dressers, a couch, 6 bags of clothes" required>
+</div>
+<fieldset class="gf"><legend class="lbl">How many?</legend>
+<div class="gsteps"><div class="gstep"><span class="gsl" id="g-small-l">Small<small>one thing: a shirt, book, toy</small></span><span class="gctl"><button type="button" class="gpm" data-step="small" data-d="-1" aria-label="One less small">−</button><input type="number" id="g-small" name="small" min="0" max="200" step="1" value="0" inputmode="numeric" aria-labelledby="g-small-l"><button type="button" class="gpm" data-step="small" data-d="1" aria-label="One more small">+</button></span></div><div class="gstep"><span class="gsl" id="g-medium-l">Medium<small>a bag or box, chair, lamp</small></span><span class="gctl"><button type="button" class="gpm" data-step="medium" data-d="-1" aria-label="One less medium">−</button><input type="number" id="g-medium" name="medium" min="0" max="200" step="1" value="0" inputmode="numeric" aria-labelledby="g-medium-l"><button type="button" class="gpm" data-step="medium" data-d="1" aria-label="One more medium">+</button></span></div><div class="gstep"><span class="gsl" id="g-big-l">Big<small>bed, couch, dresser</small></span><span class="gctl"><button type="button" class="gpm" data-step="big" data-d="-1" aria-label="One less big">−</button><input type="number" id="g-big" name="big" min="0" max="200" step="1" value="0" inputmode="numeric" aria-labelledby="g-big-l"><button type="button" class="gpm" data-step="big" data-d="1" aria-label="One more big">+</button></span></div></div>
+<p class="gtotal" id="g-total" aria-live="polite">0 items</p>
+<p class="ghelp">A bag of clothes or a box of books counts as one medium.</p></fieldset>
+<fieldset class="gf"><legend class="lbl">New or used?</legend>
+<div class="gkind"><label class="gchip"><input type="radio" name="kind" value="Used" required><span>Used</span></label><label class="gchip"><input type="radio" name="kind" value="New"><span>New</span></label></div><p class="ghelp">A mix? Pick whichever most of them were.</p></fieldset>
+<div class="gf">
+<label for="g-date">Date given</label>
+<input type="date" id="g-date" name="date" required>
+</div>
+<div class="gf">
+<label for="g-by">Your name</label>
+<input type="text" id="g-by" name="by" maxlength="80" autocomplete="name" required>
+<p class="ghelp">The person sending this report. Only we see it.</p>
+</div>
+<div class="gf">
+<label class="check"><input type="checkbox" id="g-confirm"> I confirm these items were given to this charity</label>
+</div>
+<div class="hp" aria-hidden="true"><label for="g-website">Leave this empty</label><input type="text" id="g-website" name="website" tabindex="-1" autocomplete="off"></div>
+<p class="gerr" id="g-err" role="alert" hidden></p>
+<button type="submit" id="g-send">Send report</button>
+</form>
+
+<div class="panel givedone" id="givedone" hidden tabindex="-1">
+<h2>Thank you! 💚</h2>
+<p><strong>One more step:</strong> email a photo of the items (at drop-off, or the charity’s receipt) to <a href="mailto:info@victoriainkind.ca" id="r-mail">info@victoriainkind.ca</a>. Your items count toward your business’s total once the photo arrives.</p>
+<p class="gactions"><button type="button" class="alt" id="g-again">Report another</button></p>
+</div>
+</div></main>
+<footer><div class="wrap">Victoria In Kind is a community project. Spot something out of date? Email <a href="mailto:hello@victoriainkind.ca">hello@victoriainkind.ca</a>. · <a href="/charities">For charities</a> · <a href="/about">About</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></div></footer>
+<script src="/nav.js" defer></script>
+<script src="/report.js"></script>
+</body></html>
