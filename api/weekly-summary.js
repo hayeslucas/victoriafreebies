@@ -2,7 +2,7 @@
 // Sums up last week's searches and clicks from Postgres and sends one row to Airtable's Weekly Summary
 // table through the "Log weekly summary" automation's webhook (AIRTABLE_SUMMARY_HOOK):
 // top searches, every search of the week (allSearches), searches that found nothing, clicks per charity, and
-// visitors, page views and top referrers from the site's own visit count (api/pv.js).
+// visitors, page views and top referrers from the site's own visit count (api/_log-pv.js).
 // Vercel's cron sends "Authorization: Bearer <CRON_SECRET>". To redo a week by hand:
 //   curl -H "Authorization: Bearer $CRON_SECRET" "https://victoriainkind.ca/api/weekly-summary?week=2026-11-30"
 // (week = the Monday it starts, Victoria time; add &dry=1 to see the summary without sending it).

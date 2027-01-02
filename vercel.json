@@ -2,6 +2,18 @@
   "cleanUrls": true,
   "rewrites": [
     {
+      "source": "/api/search",
+      "destination": "/api/log?t=search"
+    },
+    {
+      "source": "/api/click",
+      "destination": "/api/log?t=click"
+    },
+    {
+      "source": "/api/pv",
+      "destination": "/api/log?t=pv"
+    },
+    {
       "source": "/wish-list",
       "destination": "/"
     },

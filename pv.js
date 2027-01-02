@@ -1,4 +1,4 @@
-// Counts one page view per page load for the site's own weekly visitor numbers (api/pv.js).
+// Counts one page view per page load for the site's own weekly visitor numbers (api/_log-pv.js).
 // Sends only the page path and the referring website's name. No cookies, nothing stored in the browser.
 (function () {
   try {
