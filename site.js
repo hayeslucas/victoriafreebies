@@ -43,7 +43,7 @@
       locations[x.org] = 1;                                // every site or store counts separately
     });
     var nums = { needs: Object.keys(needs).length, charities: Object.keys(charities).length, locations: Object.keys(locations).length };
-    if (!nums.needs) return;
+    if (!nums.needs || !nums.charities || !nums.locations) return; // never show a 0: the row stays hidden
     strip.hidden = false;
     onView(strip, function () {
       strip.querySelectorAll("[data-stat]").forEach(function (el) { countUp(el, nums[el.getAttribute("data-stat")]); });
