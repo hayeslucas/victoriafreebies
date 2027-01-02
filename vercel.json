@@ -24,6 +24,10 @@
     {
       "source": "/pass-it-on",
       "destination": "/api/passiton"
+    },
+    {
+      "source": "/report/:code",
+      "destination": "/report"
     }
   ],
   "functions": {
