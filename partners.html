@@ -30,7 +30,7 @@
 <script src="/nav.js" defer></script>
 <script src="/site.js" defer></script>
 <script>
-fetch("/api/partners").then(function (r) { return r.json(); }).then(function (d) {
+fetch("/api/report?list=partners").then(function (r) { return r.json(); }).then(function (d) {
   var ul = document.getElementById("p-names");
   (d.partners || []).forEach(function (n) { var li = document.createElement("li"); li.textContent = n; ul.appendChild(li); });
   if (ul.children.length) document.getElementById("p-list").hidden = false;

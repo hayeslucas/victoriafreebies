@@ -1,4 +1,6 @@
 // /api/report  ← the Reuse Partner report page (/report/<code>, report.html + report.js)
+// GET  ?list=partners → { partners: [names] } for the public /partners page (was api/partners.js; folded in to stay
+//                 under the Hobby plan's 12-function limit). Only Status = Partner AND "OK to name publicly?" ticked.
 // GET  ?code=…  → { ok, business } when the code belongs to a current partner (Reuse Partners table, Status = Partner).
 // POST          → checks the report and passes it to the Airtable automation "Reuse Partners: log a report"
 //                 (AIRTABLE_PARTNER_HOOK), which adds a Campaign Donations row linked to the partner with
@@ -31,9 +33,25 @@ async function partner(code) {
   return rec ? { id: rec.id, business: (rec.fields || {})[P.business] || "" } : null;
 }
 
-export async function GET(req) {
+async function publicNames() {
   try {
-    const p = await partner(new URL(req.url).searchParams.get("code"));
+    const p = new URLSearchParams({ returnFieldsByFieldId: "true", pageSize: "100", filterByFormula: "AND({Status} = 'Partner', {OK to name publicly?})" });
+    p.append("fields[]", P.business);
+    const r = await fetch(`https://api.airtable.com/v0/${BASE_ID}/${P.table}?${p}`, { headers: { Authorization: `Bearer ${process.env.AIRTABLE_TOKEN}` } });
+    if (!r.ok) throw new Error(`Airtable partners: ${r.status} ${await r.text()}`);
+    const partners = (await r.json()).records.map((rec) => (rec.fields || {})[P.business]).filter(Boolean).sort((a, b) => a.localeCompare(b, "en"));
+    return Response.json({ partners }, { headers: { "Cache-Control": "public, s-maxage=600, stale-while-revalidate=3600" } });
+  } catch (e) {
+    console.error(e);
+    return Response.json({ partners: [], error: "Could not load partners" }, { status: 502, headers: { "Cache-Control": "no-store" } });
+  }
+}
+
+export async function GET(req) {
+  const q = new URL(req.url).searchParams;
+  if (q.get("list") === "partners") return publicNames();
+  try {
+    const p = await partner(q.get("code"));
     if (!p) return bad("This report link isn't active. Please email info@victoriainkind.ca for a new one.", 404);
     return Response.json({ ok: true, business: p.business }, { headers: { "Cache-Control": "no-store" } });
   } catch (e) {
