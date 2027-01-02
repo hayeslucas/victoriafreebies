@@ -17,7 +17,11 @@ export const CAMPAIGN = {
 
 // Airtable "Campaign Donations" table, read by field ID so renaming a field won't break the site.
 const BASE_ID = process.env.AIRTABLE_BASE_ID || "appgw8rdpxxxGmWG3";
-const T = { table: "tblBwYSH7X0mFaVIY", items: "fld7E2nFh78bgMnuJ", kind: "fldYOQwefjvpaITHz", at: "fldhnGXkAWTsaPFoL", lbs: "flddmWjFCqI4M1TRz", counted: "fldBneWFPYLulUMcb", held: "fldf9zBU7nkvc105q", verification: "fldDjVFBusUhyBmhe" };
+const T = { table: "tblBwYSH7X0mFaVIY", items: "fld7E2nFh78bgMnuJ", kind: "fldYOQwefjvpaITHz", at: "fldhnGXkAWTsaPFoL", lbs: "flddmWjFCqI4M1TRz", counted: "fldBneWFPYLulUMcb", held: "fldf9zBU7nkvc105q", verification: "fldDjVFBusUhyBmhe", given: "fldNzj0sG40rxID6k" };
+// The table is shared with Reuse Partner reports. A row is on the bar when Counted is ticked, its Verification isn't
+// "Needs proof" or "Private record", and it was given in the campaign window: Date given if filled in (rows added later
+// for earlier donations), otherwise Submitted at. Airtable's "On the January bar" column shows the same rule; keep its
+// dates in step with start/end above.
 const TZ = "America/Vancouver";
 export const today = () => new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(new Date()); // YYYY-MM-DD in Victoria
 const dayOf = (iso) => new Intl.DateTimeFormat("en-CA", { timeZone: TZ }).format(new Date(iso));
@@ -33,13 +37,13 @@ export async function totals(c = CAMPAIGN) {
   let total = 0, used = 0, lbs = 0, held = 0, rows = 0, offset;
   do {
     const p = new URLSearchParams({ returnFieldsByFieldId: "true", pageSize: "100", filterByFormula: "OR({Counted}, {Held because} != '')" });
-    [T.items, T.kind, T.at, T.lbs, T.counted, T.held, T.verification].forEach((f) => p.append("fields[]", f));
+    [T.items, T.kind, T.at, T.lbs, T.counted, T.held, T.verification, T.given].forEach((f) => p.append("fields[]", f));
     if (offset) p.set("offset", offset);
     const r = await fetch(`https://api.airtable.com/v0/${BASE_ID}/${T.table}?${p}`, { headers: { Authorization: `Bearer ${process.env.AIRTABLE_TOKEN}` } });
     if (!r.ok) throw new Error(`Airtable campaign: ${r.status} ${await r.text()}`);
     const body = await r.json();
     for (const rec of body.records) {
-      const f = rec.fields || {}, day = dayOf(f[T.at] || rec.createdTime);
+      const f = rec.fields || {}, day = /^\d{4}-\d{2}-\d{2}$/.test(f[T.given] || "") ? f[T.given] : dayOf(f[T.at] || rec.createdTime);
       if (day < c.start || day > c.end) continue;
       const v = f[T.verification] && (f[T.verification].name || f[T.verification]);
       if (v === "Needs proof" || v === "Private record") continue; // Reuse Partner reports count only once verified (api/report.js)
