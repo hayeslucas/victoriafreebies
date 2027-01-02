@@ -22,10 +22,6 @@
       "destination": "/api/itempage?item=:item"
     },
     {
-      "source": "/pass-it-on",
-      "destination": "/api/passiton"
-    },
-    {
       "source": "/report/:code",
       "destination": "/report"
     }
@@ -39,6 +35,13 @@
     {
       "path": "/api/weekly-summary",
       "schedule": "7 16 * * 1"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/pass-it-on",
+      "destination": "/i-passed-it-on",
+      "permanent": true
     }
   ]
 }
